@@ -339,7 +339,21 @@ export function RaceControl({ initialRound = 1, initialDriver }: { initialRound?
           <div className="grid gap-2 p-4 md:grid-cols-3">
             <Missing what="Lap-time predictions" need="The current model predicts finishing order only. Needs a lap-time regression target and timing data." />
             <Missing what="Strategy & tyre analysis" need="Needs stint / compound history and a strategy model. Not shown to avoid implying unsupported analysis." />
-            <Missing what="Forecast uncertainty" need="Needs calibrated intervals (e.g. Monte Carlo simulation or quantile models) before display." />
+            <div className="border border-amber/30 bg-amber/5 p-4">
+  <p className="font-mono text-xs uppercase tracking-widest text-amber">
+    EXPERIMENTAL
+  </p>
+  <p className="mt-3 text-sm text-white">Forecast uncertainty</p>
+  <p className="mt-2 text-xs leading-relaxed text-steel">
+    Experimental simulations estimate race win and podium frequencies,
+    expected finishing positions, and championship outcomes.
+    Results are not independently calibrated.
+  </p>
+  <a href="/methodology#model-lab"
+     className="mt-3 inline-block text-xs text-amber underline">
+    Explore simulations
+  </a>
+</div>
           </div>
         </Panel>
       </div>
