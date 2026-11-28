@@ -9,6 +9,7 @@ import { DriverPortrait } from '@/components/driver/DriverPortrait';
 import { Counter, Tag } from '@/components/ui/primitives';
 
 import { CircuitMap } from './CircuitMap';
+import { RaceIntelligence } from './RaceIntelligence';
 
 function Panel({ title, right, children, className = '' }: { title: string; right?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
@@ -335,27 +336,7 @@ export function RaceControl({ initialRound = 1, initialDriver }: { initialRound?
           </div>
         </Panel>
 
-        <Panel title="Data dependencies" className="lg:col-span-12">
-          <div className="grid gap-2 p-4 md:grid-cols-3">
-            <Missing what="Lap-time predictions" need="The current model predicts finishing order only. Needs a lap-time regression target and timing data." />
-            <Missing what="Strategy & tyre analysis" need="Needs stint / compound history and a strategy model. Not shown to avoid implying unsupported analysis." />
-            <div className="border border-amber/30 bg-amber/5 p-4">
-  <p className="font-mono text-xs uppercase tracking-widest text-amber">
-    EXPERIMENTAL
-  </p>
-  <p className="mt-3 text-sm text-white">Forecast uncertainty</p>
-  <p className="mt-2 text-xs leading-relaxed text-steel">
-    Experimental simulations estimate race win and podium frequencies,
-    expected finishing positions, and championship outcomes.
-    Results are not independently calibrated.
-  </p>
-  <a href="/methodology#model-lab"
-     className="mt-3 inline-block text-xs text-amber underline">
-    Explore simulations
-  </a>
-</div>
-          </div>
-        </Panel>
+        <Panel title="Race intelligence · experimental" className="lg:col-span-12"><RaceIntelligence round={round} driverId={driverId} /></Panel>
       </div>
     </div>
   );
