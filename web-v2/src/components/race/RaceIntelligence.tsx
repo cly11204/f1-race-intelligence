@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { HistoricalLapEvidence } from './HistoricalLapEvidence';
 import { useModel, useData } from '@/data/ModelProvider';
 
 const clamp = (n:number,min:number,max:number) => Math.max(min,Math.min(max,Number.isFinite(n)?n:min));
@@ -59,6 +60,7 @@ export function RaceIntelligence({round,driverId}:{round:number;driverId:string}
      <p className="mt-4 text-sm leading-relaxed text-ivory">Your lap-time modeling research is separate from the 2027 race-outcome model. The website needs a verified exported model or precomputed lap-time predictions, input feature schema, and circuit/tyre mapping before it can show ML lap-time forecasts.</p>
      <p className="mt-4 text-xs leading-relaxed text-steel">Once connected, its predicted lap-time and degradation curves can replace the manually entered assumptions in the strategy calculator above.</p>
    </Card>
+   <div className="lg:col-span-3"><HistoricalLapEvidence circuitName={data.circuits.find(c=>c.round===round)?.locality||''} /></div>
    <p className="lg:col-span-3 text-xs leading-relaxed text-steel">Active race model: {model}. The uncertainty panel updates with the global model and selected race/driver. Strategy assumptions are independent of model selection until lap-time inference is integrated.</p>
  </div>;
 }
