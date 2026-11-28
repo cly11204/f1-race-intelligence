@@ -1,0 +1,1131 @@
+{
+  "schema_version": 1,
+  "season": 2027,
+  "status": "experimental",
+  "model": "08e A_clean_absolute",
+  "target": "absolute lap duration (seconds)",
+  "supported_rows": 14554,
+  "requested_rows": 14554,
+  "missing_driver_races": [
+    {
+      "round": 1,
+      "driver_id": "max_verstappen",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "kimi_antonelli",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "george_russell",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "lando_norris",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "charles_leclerc",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "lewis_hamilton",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "oscar_piastri",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "isack_hadjar",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "alexander_albon",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "fernando_alonso",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "lance_stroll",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "valtteri_bottas",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "sergio_perez",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "carlos_sainz",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "nico_hulkenberg",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "pierre_gasly",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "gabriel_bortoleto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "rafael_camara",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "oliver_bearman",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "franco_colapinto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "arvid_lindblad",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 1,
+      "driver_id": "liam_lawson",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 2,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 2,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 2,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 2,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 2,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 2,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 2,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 3,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 3,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 3,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 3,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 3,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 3,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 3,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 4,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 4,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 4,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 4,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 4,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 4,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 4,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 5,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 5,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 5,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 5,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 5,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 5,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 5,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 6,
+      "driver_id": "max_verstappen",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "kimi_antonelli",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "george_russell",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "lando_norris",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "charles_leclerc",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "lewis_hamilton",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "oscar_piastri",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "isack_hadjar",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "alexander_albon",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "fernando_alonso",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "lance_stroll",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "valtteri_bottas",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "sergio_perez",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "carlos_sainz",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "nico_hulkenberg",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "pierre_gasly",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "gabriel_bortoleto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "rafael_camara",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "oliver_bearman",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "franco_colapinto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "arvid_lindblad",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 6,
+      "driver_id": "liam_lawson",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "max_verstappen",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "kimi_antonelli",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "george_russell",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "lando_norris",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "charles_leclerc",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "lewis_hamilton",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "oscar_piastri",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "isack_hadjar",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "alexander_albon",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "fernando_alonso",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "lance_stroll",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "valtteri_bottas",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "sergio_perez",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "carlos_sainz",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "nico_hulkenberg",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "pierre_gasly",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "gabriel_bortoleto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "rafael_camara",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "oliver_bearman",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "franco_colapinto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "arvid_lindblad",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 7,
+      "driver_id": "liam_lawson",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 8,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 8,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 8,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 8,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 8,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 8,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 8,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 9,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 9,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 9,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 9,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 9,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 9,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 9,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 10,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 10,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 10,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 10,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 10,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 10,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 10,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 11,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 11,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 11,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 11,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 11,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 11,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 11,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 12,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 12,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 12,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 12,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 12,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 12,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 12,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 13,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 13,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 13,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 13,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 13,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 13,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 13,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 14,
+      "driver_id": "max_verstappen",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "kimi_antonelli",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "george_russell",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "lando_norris",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "charles_leclerc",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "lewis_hamilton",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "oscar_piastri",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "isack_hadjar",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "alexander_albon",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "fernando_alonso",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "lance_stroll",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "valtteri_bottas",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "sergio_perez",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "carlos_sainz",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "nico_hulkenberg",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "pierre_gasly",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "gabriel_bortoleto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "rafael_camara",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "oliver_bearman",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "franco_colapinto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "arvid_lindblad",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 14,
+      "driver_id": "liam_lawson",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 15,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 15,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 15,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 15,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 15,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 15,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 15,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 16,
+      "driver_id": "max_verstappen",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "kimi_antonelli",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "george_russell",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "lando_norris",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "charles_leclerc",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "lewis_hamilton",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "oscar_piastri",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "isack_hadjar",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "alexander_albon",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "fernando_alonso",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "lance_stroll",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "valtteri_bottas",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "sergio_perez",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "carlos_sainz",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "nico_hulkenberg",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "pierre_gasly",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "gabriel_bortoleto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "rafael_camara",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "oliver_bearman",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "franco_colapinto",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "arvid_lindblad",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 16,
+      "driver_id": "liam_lawson",
+      "reason": "No sufficient historical circuit samples"
+    },
+    {
+      "round": 17,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 17,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 17,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 17,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 17,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 17,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 17,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 18,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 18,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 18,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 18,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 18,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 18,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 18,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 19,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 19,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 19,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 19,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 19,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 19,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 19,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 20,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 20,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 20,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 20,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 20,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 20,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 20,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 21,
+      "driver_id": "max_verstappen",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 21,
+      "driver_id": "lando_norris",
+      "reason": "Historical team Red Bull Racing does not match provisional 2027 team McLaren"
+    },
+    {
+      "round": 21,
+      "driver_id": "isack_hadjar",
+      "reason": "Historical team Racing Bulls does not match provisional 2027 team Red Bull Racing"
+    },
+    {
+      "round": 21,
+      "driver_id": "valtteri_bottas",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 21,
+      "driver_id": "sergio_perez",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 21,
+      "driver_id": "rafael_camara",
+      "reason": "Driver has no model training inputs"
+    },
+    {
+      "round": 21,
+      "driver_id": "arvid_lindblad",
+      "reason": "Driver has no model training inputs"
+    }
+  ],
+  "assumptions": [
+    "Historical median weather, not 2027 weather forecasts",
+    "End-of-2026 feature snapshots, not observed 2027 driver/constructor conditions",
+    "Fixed historical median race lap, race progression simplified",
+    "Tyre age and laps_in_stint approximated in future rows; incomplete feature provenance",
+    "Training-support thresholds are heuristic; not independent model calibration",
+    "Only historically supported circuit/compound/driver/age combinations are output",
+    "2027 regulation and lineup changes can invalidate historical pace",
+    "No traffic, pit loss, fuel change, safety cars or tyre allocation modeled"
+  ]
+}

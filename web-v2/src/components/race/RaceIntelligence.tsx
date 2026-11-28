@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { HistoricalLapEvidence } from './HistoricalLapEvidence';
+import { LapTimeModel2027 } from './LapTimeModel2027';
 import { useModel, useData } from '@/data/ModelProvider';
 
 const clamp = (n:number,min:number,max:number) => Math.max(min,Math.min(max,Number.isFinite(n)?n:min));
@@ -55,11 +56,7 @@ export function RaceIntelligence({round,driverId}:{round:number;driverId:string}
      <div className="mt-5 border-t border-line pt-4 text-sm"><div className="flex justify-between py-1"><span>1-stop · M → H</span><span className="font-mono">{one.toFixed(1)}s</span></div><div className="flex justify-between py-1"><span>2-stop · M → H → M</span><span className="font-mono">{two.toFixed(1)}s</span></div><p className="mt-3 text-xs text-amber">Illustrative faster scenario: {faster} by {difference.toFixed(1)}s</p></div>
      <p className="mt-4 text-xs leading-relaxed text-steel">Assumes evenly divided stints, fresh tyres each stint, linear tyre degradation and constant fuel/track effects. No traffic, safety cars, tyre restrictions, qualifying or weather. Results are not race-specific recommendations.</p>
    </Card>
-   <Card heading="Lap-time ML integration" subtitle="Not yet connected to race-specific model inference.">
-     <span className="inline-block border border-line px-2 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-steel">Model integration pending</span>
-     <p className="mt-4 text-sm leading-relaxed text-ivory">Your lap-time modeling research is separate from the 2027 race-outcome model. The website needs a verified exported model or precomputed lap-time predictions, input feature schema, and circuit/tyre mapping before it can show ML lap-time forecasts.</p>
-     <p className="mt-4 text-xs leading-relaxed text-steel">Once connected, its predicted lap-time and degradation curves can replace the manually entered assumptions in the strategy calculator above.</p>
-   </Card>
+   <div className="lg:col-span-3"><LapTimeModel2027 round={round} driverId={driverId} /></div>
    <div className="lg:col-span-3"><HistoricalLapEvidence circuitName={data.circuits.find(c=>c.round===round)?.locality||''} /></div>
    <p className="lg:col-span-3 text-xs leading-relaxed text-steel">Active race model: {model}. The uncertainty panel updates with the global model and selected race/driver. Strategy assumptions are independent of model selection until lap-time inference is integrated.</p>
  </div>;
