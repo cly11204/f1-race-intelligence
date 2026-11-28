@@ -1,4 +1,5 @@
 'use client';
+import { useModel } from '@/data/ModelProvider';
 import { useMemo, useState } from 'react';
 import data from '@/data/model-lab.generated.json';
 
@@ -15,8 +16,9 @@ const clean = (name: unknown) => String(name ?? '').replace(/_/g, ' ').replace(/
 function ProbabilityBar({ value, color = '#e10600' }: { value: number; color?: string }) {
   return <div className="h-2 w-full bg-white/10"><div className="h-full transition-all duration-500" style={{ width: `${Math.max(0, Math.min(100, value * 100))}%`, background: color }} /></div>;
 }
-export function ModelLab() {
-  const [model, setModel] = useState(models[0] ?? '');
+export function ModelLab({ embedded = false }: { embedded?: boolean }) {
+  const { model: globalModel, setModel: setGlobalModel } = useModel();
+  const [model, setModel] = useState(models.includes(globalModel) ? globalModel : models[0] ?? '');
   const [round, setRound] = useState(1);
   const [tab, setTab] = useState<'race'|'drivers'|'teams'>('race');
   const rounds = useMemo(() => Array.from(new Set(races.map(r => Number(r.round)))).sort((a,b)=>a-b), []);
@@ -27,7 +29,7 @@ export function ModelLab() {
   const probKey = tab === 'race' ? 'win_frequency' : 'championship_frequency';
   const names = tab === 'race' || tab === 'drivers' ? 'full_name' : 'constructor_id';
   return (
-    <main className="min-h-screen bg-carbon text-white pt-28 pb-24">
+    <main id={embedded ? "model-lab" : undefined} className={embedded ? "scroll-mt-20 border-t border-line bg-carbon pb-24 pt-16 text-white md:pt-24" : "min-h-screen bg-carbon text-white pt-28 pb-24"}>
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <p className="label text-red">APEX / RESEARCH AND DEVELOPMENT / 2027</p>
         <h1 className="display mt-6 text-6xl md:text-8xl">MODEL <span className="text-red">LAB.</span></h1>
@@ -52,7 +54,7 @@ export function ModelLab() {
           <h2 className="display mt-4 text-4xl">EXPLORE THE SCENARIOS.</h2>
           <div className="mt-6 flex flex-wrap items-end gap-4">
             <label className="text-xs font-mono uppercase tracking-widest text-steel">Simulation model
-              <select className="mt-2 block w-full min-w-[220px] border border-line bg-graphite p-3 text-white" value={model} onChange={e=>setModel(e.target.value)}>{models.map(m=><option key={m} value={m}>{m}</option>)}</select>
+              <select className="mt-2 block w-full min-w-[220px] border border-line bg-graphite p-3 text-white" value={model} onChange={e=>{setModel(e.target.value);setGlobalModel(e.target.value as typeof globalModel);}}>{models.map(m=><option key={m} value={m}>{m}</option>)}</select>
             </label>
             <label className="text-xs font-mono uppercase tracking-widest text-steel">Race round
               <select disabled={tab !== 'race'} className="mt-2 block w-full min-w-[160px] border border-line bg-graphite p-3 text-white disabled:opacity-40" value={round} onChange={e=>setRound(Number(e.target.value))}>{rounds.map(r=><option key={r} value={r}>Round {r}</option>)}</select>
@@ -65,7 +67,9 @@ export function ModelLab() {
           </div>
           <p className="mt-4 text-xs leading-relaxed text-steel">Scenario frequency is the share of experimental simulations in which an event occurred, not a validated probability. The original Race Control and Championship pages still show Notebook 11 predictions.</p>
         </section>
-        <section className="mt-16 border-t border-line pt-8"><p className="label">03 / KNOWN LIMITATIONS</p><div className="mt-5 grid gap-3 md:grid-cols-2">{data.limitations.map((s:string)=><div key={s} className="border border-line bg-graphite p-4 text-sm text-steel">{s}</div>)}</div></section>
+        {!embedded && (
+<section className="mt-16 border-t border-line pt-8"><p className="label">03 / KNOWN LIMITATIONS</p><div className="mt-5 grid gap-3 md:grid-cols-2">{data.limitations.map((s:string)=><div key={s} className="border border-line bg-graphite p-4 text-sm text-steel">{s}</div>)}</div></section>
+        )}
       </div>
     </main>
   );

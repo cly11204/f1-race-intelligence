@@ -1,10 +1,12 @@
 'use client';
+import { data } from '@/data';
+import { useData } from '@/data/ModelProvider';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { BarList } from '@/components/charts/BarList';
 import { LineChart } from '@/components/charts/LineChart';
 import { Eyebrow, RevealLines, Tag } from '@/components/ui/primitives';
-import { cumulativeByDriver, data, driverStandings, IS_DEMO } from '@/data';
+
 const POINTS = [25,18,15,12,10,8,6,4,2,1];
 
 const GROUP_COLOR = { driver: '#E10600', constructor: '#F2EFE8', circuit: '#FFB000', race: '#8A9099' } as const;
@@ -105,6 +107,7 @@ const STAGES = [
 ];
 
 export function Methodology() {
+  const { cumulativeByDriver, data, driverStandings, IS_DEMO } = useData();
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLElement | null)[]>([]);

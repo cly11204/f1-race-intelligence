@@ -1,15 +1,18 @@
 'use client';
+import { useData, useModel, MODEL_OPTIONS } from '@/data/ModelProvider';
 import Link from 'next/link';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { LineChart } from '@/components/charts/LineChart';
 import { DriverCard } from '@/components/driver/DriverCard';
 import { Eyebrow, InView, PageHeader, Tag } from '@/components/ui/primitives';
-import { constructorStandings, cumulativeByDriver, cumulativeByTeam, data, driverStandings, IS_DEMO } from '@/data';
+
 
 type Mode = 'drivers' | 'constructors';
 
 export function Championship() {
+  const { constructorStandings, cumulativeByDriver, cumulativeByTeam, data, driverStandings, IS_DEMO } = useData();
+  const { isScenario, driverScenarios, constructorScenarios } = useModel();
   const reduce = useReducedMotion();
   const [mode, setMode] = useState<Mode>('drivers');
   const [selD, setSelD] = useState<string[]>(driverStandings.slice(0, 4).map((s) => s.driver.id));
@@ -34,7 +37,7 @@ export function Championship() {
             const s = constructorStandings.find((x) => x.team.id === id)!;
             return { id, label: s.team.shortName, color: s.team.color, values: cumulativeByTeam[id] };
           }),
-    [mode, selD, selT],
+    [mode, selD, selT, driverStandings, constructorStandings, cumulativeByDriver, cumulativeByTeam],
   );
 
   // standings snapshot after the hovered round (or final)
@@ -50,7 +53,7 @@ export function Championship() {
   return (
     <>
       <PageHeader eyebrow="Season / Championship forecast" title="The title fight.">
-        <Tag kind="forecast">Projected from {data.forecasts.length} race forecasts</Tag>
+        <Tag kind="forecast">{isScenario ? "Experimental · expected points · uncalibrated" : "Deterministic"} · {data.forecasts.length} races</Tag>
         {IS_DEMO && <Tag kind="demo" />}
       </PageHeader>
 
@@ -62,7 +65,7 @@ export function Championship() {
             <InView key={s.driver.id} delay={[0.15, 0, 0.3][i]} className={`${i === 1 ? 'sm:-mt-10 order-first sm:order-none' : 'sm:mb-0'} ${i === 1 ? 'sm:scale-[1.06]' : 'sm:opacity-95'}`}>
               <div className="mb-3 flex items-baseline justify-between">
                 <span className={`display ${i === 1 ? 'text-7xl text-red' : 'text-6xl text-white/30'}`}>P{s.rank}</span>
-                <span className="label">{s.gap ? `−${s.gap} pts` : 'Projected champion'}</span>
+                <span className="label">{s.gap ? `−${s.gap} pts` : isScenario ? 'Expected-points leader' : 'Projected champion'}</span>
               </div>
               <DriverCard s={s} size="hero" highlight={i === 1} href={`/drivers/${s.driver.id}`} />
             </InView>

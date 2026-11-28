@@ -1,4 +1,5 @@
 'use client';
+import { useData, useModel, MODEL_OPTIONS } from '@/data/ModelProvider';
 import Link from 'next/link';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -6,18 +7,7 @@ import { BarList } from '@/components/charts/BarList';
 import { LineChart } from '@/components/charts/LineChart';
 import { DriverPortrait } from '@/components/driver/DriverPortrait';
 import { Counter, Tag } from '@/components/ui/primitives';
-import {
-  data,
-  driversOf,
-  getCircuit,
-  getDriver,
-  getForecast,
-  getHistory,
-  IS_DEMO,
-  predictionFor,
-  standingOf,
-  teamOf,
-} from '@/data';
+
 import { CircuitMap } from './CircuitMap';
 
 function Panel({ title, right, children, className = '' }: { title: string; right?: React.ReactNode; children: React.ReactNode; className?: string }) {
@@ -46,6 +36,8 @@ function Missing({ what, need }: { what: string; need: string }) {
 }
 
 export function RaceControl({ initialRound = 1, initialDriver }: { initialRound?: number; initialDriver?: string }) {
+  const { data, driversOf, getCircuit, getDriver, getForecast, getHistory, IS_DEMO, predictionFor, standingOf, teamOf } = useData();
+  const { isScenario } = useModel();
   const reduce = useReducedMotion();
   const [round, setRound] = useState(Math.min(Math.max(1, initialRound), data.forecasts.length));
   const forecast = getForecast(round);
@@ -85,13 +77,10 @@ export function RaceControl({ initialRound = 1, initialDriver }: { initialRound?
 
   const rows = fullGrid ? forecast.predictions : forecast.predictions.slice(0, 10);
   const xLabels = data.circuits.map((c) => `R${c.round}`);
-  const seasonSeries = useMemo(
-    () => [
+  const seasonSeries = [
       { id: driverId, label: driver.code, color: team.color, values: data.forecasts.map((f) => f.predictions.find((p) => p.driverId === driverId)!.predictedPosition) },
       { id: mate.id, label: mate.code, color: '#8A9099', dashed: true, values: data.forecasts.map((f) => f.predictions.find((p) => p.driverId === mate.id)!.predictedPosition) },
-    ],
-    [driverId, driver.code, team.color, mate.id, mate.code],
-  );
+  ];
   const circuitHistory = useMemo(
     () =>
       data.history

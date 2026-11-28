@@ -1,13 +1,15 @@
 'use client';
+import { useData, useModel, MODEL_OPTIONS } from '@/data/ModelProvider';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { LineChart } from '@/components/charts/LineChart';
 import { Eyebrow, PageHeader, Tag } from '@/components/ui/primitives';
-import { data, driverStandings, getDriver, getHistory, IS_DEMO, standingOf, teamOf } from '@/data';
+
 import type { Driver } from '@/data';
 import { DriverPortrait } from './DriverPortrait';
 
 function Side({ d, align, onChange, other }: { d: Driver; align: 'left' | 'right'; onChange: (id: string) => void; other: string }) {
+  const { data, driverStandings, getDriver, getHistory, IS_DEMO, standingOf, teamOf } = useData();
   const t = teamOf(d);
   const s = standingOf(d.id);
   const reduce = useReducedMotion();
@@ -67,6 +69,7 @@ function Duel({ k, a, b, ca, cb, lowerBetter = false, tag }: { k: string; a: num
 }
 
 export function DriverCompare({ initialA, initialB }: { initialA?: string; initialB?: string }) {
+  const { data, driverStandings, getDriver, getHistory, IS_DEMO, standingOf, teamOf } = useData();
   const [a, setA] = useState(initialA && getDriver(initialA) ? initialA : driverStandings[0].driver.id);
   const [b, setB] = useState(initialB && getDriver(initialB) && initialB !== a ? initialB : driverStandings[1].driver.id);
   useEffect(() => {

@@ -55,6 +55,10 @@ export interface RacePrediction {
   driverId: string;
   predictedPosition: number;
   predictedPoints: number;
+  /** Simulation frequencies, not calibrated odds; only available for simulated models. */
+  winFrequency?: number;
+  podiumFrequency?: number;
+  expectedFinish?: number;
   inputs?: Record<string, number | null>;
 }
 

@@ -1,10 +1,11 @@
 'use client';
+import { useData, useModel, MODEL_OPTIONS } from '@/data/ModelProvider';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Wordmark } from '@/components/ui/primitives';
-import { data, IS_DEMO } from '@/data';
+
 
 export const NAV = [
   { href: '/', label: 'Home' },
@@ -12,11 +13,12 @@ export const NAV = [
   { href: '/championship', label: 'Championship' },
   { href: '/drivers', label: 'Drivers' },
   { href: '/constructors', label: 'Constructors' },
-  { href: '/model-lab', label: 'Model Lab' },
   { href: '/methodology', label: 'Methodology' },
 ];
 
 export function SiteNav() {
+  const { data, IS_DEMO } = useData();
+  const { model, setModel } = useModel();
   const path = usePathname();
   const isHome = path === '/';
   const [scrolled, setScrolled] = useState(false);
@@ -78,6 +80,11 @@ export function SiteNav() {
         </ul>
 
         <div className="flex items-center gap-3">
+          <label className="flex flex-col gap-1"><span className="font-mono text-[0.6rem] tracking-widest text-steel uppercase">Prediction model</span>
+            <select aria-label="Active prediction model" value={model} onChange={e=>setModel(e.target.value as typeof model)} className="max-w-40 border border-red/50 bg-graphite px-2 py-1.5 text-[0.67rem] text-white sm:max-w-60">
+              {MODEL_OPTIONS.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}
+            </select>
+          </label>
           <label className="hidden items-center gap-2 md:flex">
             <span className="label">Season</span>
             <select

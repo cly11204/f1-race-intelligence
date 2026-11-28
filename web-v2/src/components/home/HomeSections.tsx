@@ -1,11 +1,14 @@
 'use client';
+import { useData, useModel, MODEL_OPTIONS } from '@/data/ModelProvider';
 import Link from 'next/link';
 import { DriverCard } from '@/components/driver/DriverCard';
 import { CircuitMap } from '@/components/race/CircuitMap';
 import { ApexButton, Counter, Eyebrow, InView, Tag } from '@/components/ui/primitives';
-import { constructorStandings, data, driverStandings, getCircuit, getDriver, getForecast, teamOf } from '@/data';
+
 
 export function HomeSections() {
+  const { constructorStandings, data, driverStandings, getCircuit, getDriver, getForecast, teamOf } = useData();
+  const { isScenario } = useModel();
   const leader = driverStandings[0];
   const second = driverStandings[1];
   const r1 = getCircuit(1);
@@ -18,19 +21,19 @@ export function HomeSections() {
         <InView>
           <div className="flex flex-wrap items-center gap-3">
             <Eyebrow index="01">Season forecast</Eyebrow>
-            <Tag kind="forecast">Preseason simulation</Tag>
+            <Tag kind="forecast">{isScenario ? "Experimental expected outcomes" : "Original deterministic forecast"}</Tag>
             <Tag kind="forecast">Provisional calendar & lineup</Tag>
           </div>
           <h2 className="display mt-6 max-w-5xl text-[clamp(3rem,7.5vw,7rem)] text-white">
-            {data.forecasts.length} rounds. {data.drivers.length} drivers. <span className="text-red">One model.</span>
+            {data.forecasts.length} rounds. {data.drivers.length} drivers. <span className="text-red">Your model.</span>
           </h2>
         </InView>
         <div className="mt-16 grid grid-cols-2 border-l border-t border-line md:grid-cols-4">
           {[
             { k: 'Rounds forecast', v: data.forecasts.length, sub: 'Provisional calendar' },
-            { k: 'Projected leader', v: leader.points, sub: `${leader.driver.lastName} · pts` },
-            { k: 'Title margin', v: leader.points - second.points, sub: `over ${second.driver.lastName}` },
-            { k: 'Constructors’ leader', v: constructorStandings[0].points, sub: `${constructorStandings[0].team.shortName} · pts` },
+            { k: isScenario ? 'Expected-points leader' : 'Projected leader', v: leader.points, sub: `${leader.driver.lastName} · ${isScenario ? 'expected pts' : 'pts'}` },
+            { k: isScenario ? 'Expected-points margin' : 'Title margin', v: leader.points - second.points, sub: `over ${second.driver.lastName}` },
+            { k: isScenario ? 'Expected team leader' : 'Constructors’ leader', v: constructorStandings[0].points, sub: `${constructorStandings[0].team.shortName} · pts` },
           ].map((s, i) => (
             <InView key={s.k} delay={i * 0.06} className="border-b border-r border-line p-6 md:p-8">
               <p className="label">{s.k}</p>

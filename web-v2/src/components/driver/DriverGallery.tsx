@@ -1,13 +1,15 @@
 'use client';
+import { useData, useModel, MODEL_OPTIONS } from '@/data/ModelProvider';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { ApexButton, PageHeader, Tag } from '@/components/ui/primitives';
-import { data, driverStandings, IS_DEMO } from '@/data';
+
 import { DriverCard } from './DriverCard';
 
 type Sort = 'rank' | 'number' | 'name';
 
 export function DriverGallery() {
+  const { data, driverStandings, IS_DEMO } = useData();
   const reduce = useReducedMotion();
   const [team, setTeam] = useState<string | 'all'>('all');
   const [sort, setSort] = useState<Sort>('rank');
@@ -16,7 +18,7 @@ export function DriverGallery() {
     return [...l].sort((a, b) =>
       sort === 'rank' ? a.rank - b.rank : sort === 'number' ? a.driver.number - b.driver.number : a.driver.lastName.localeCompare(b.driver.lastName),
     );
-  }, [team, sort]);
+  }, [team, sort, driverStandings]);
 
   return (
     <>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Barlow_Condensed, Space_Grotesk, IBM_Plex_Mono } from 'next/font/google';
+import { ModelProvider } from '@/data/ModelProvider';
 import { SiteNav } from '@/components/nav/SiteNav';
 import { DemoRibbon } from '@/components/ui/DemoRibbon';
 import './globals.css';
@@ -28,9 +29,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <SiteNav />
-        <main id="main">{children}</main>
-        <DemoRibbon />
+        <ModelProvider>
+          <SiteNav />
+          <main id="main">{children}</main>
+          <DemoRibbon />
+        </ModelProvider>
       </body>
     </html>
   );

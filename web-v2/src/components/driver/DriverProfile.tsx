@@ -1,16 +1,18 @@
 'use client';
+import { useData, useModel, MODEL_OPTIONS } from '@/data/ModelProvider';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { BarList } from '@/components/charts/BarList';
 import { LineChart } from '@/components/charts/LineChart';
 import { ApexButton, Counter, Eyebrow, InView, Tag } from '@/components/ui/primitives';
-import { cumulativeByDriver, data, driversOf, driverStandings, getDriver, getHistory, IS_DEMO, standingOf, teamOf } from '@/data';
+
 import { DriverPortrait } from './DriverPortrait';
 
 const posColor = (p: number) => (p === 1 ? '#E10600' : p <= 3 ? '#F2EFE8' : p <= 10 ? '#8A9099' : '#292D33');
 
 export function DriverProfile({ id }: { id: string }) {
+  const { cumulativeByDriver, data, driversOf, driverStandings, getDriver, getHistory, IS_DEMO, standingOf, teamOf } = useData();
   const reduce = useReducedMotion();
   const d = getDriver(id)!;
   const team = teamOf(d);

@@ -1,11 +1,14 @@
 'use client';
+import { useData, useModel, MODEL_OPTIONS } from '@/data/ModelProvider';
 import { useState } from 'react';
-import { IS_DEMO } from '@/data';
+
 
 /** Persistent, honest disclosure that the prototype runs on fictional data. */
 export function DemoRibbon() {
+  const { IS_DEMO } = useData();
   const [open, setOpen] = useState(false);
-  if (!IS_DEMO) return <div className="fixed bottom-4 left-4 z-40 bg-carbon/90 border border-amber/40 px-3 py-2 text-xs text-amber">Experimental forecast · Provisional lineup & calendar</div>;
+  const { isScenario } = useModel();
+  if (!IS_DEMO) return <div className="fixed bottom-4 left-4 z-40 bg-carbon/90 border border-amber/40 px-3 py-2 text-xs text-amber">{isScenario ? 'Experimental simulation · Frequencies are not calibrated probabilities' : 'Original deterministic forecast'} · Provisional lineup & calendar</div>;
   return (
     <div className="fixed bottom-4 left-4 z-40 max-w-[calc(100vw-2rem)]">
       <button

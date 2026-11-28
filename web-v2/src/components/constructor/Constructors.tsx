@@ -1,23 +1,25 @@
 'use client';
+import { useData, useModel, MODEL_OPTIONS } from '@/data/ModelProvider';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { LineChart } from '@/components/charts/LineChart';
 import { Counter, Eyebrow, InView, PageHeader, Tag } from '@/components/ui/primitives';
-import { constructorStandings, cumulativeByTeam, data, IS_DEMO, standingOf } from '@/data';
+
 import type { ConstructorStanding } from '@/data';
 import { LiverySilhouette } from './LiverySilhouette';
 
-function racePoints(teamId: string) {
+function racePoints(teamId: string, data: ReturnType<typeof useData>["data"]) {
   return data.forecasts.map((f) =>
     f.predictions.filter((p) => data.drivers.find((d) => d.id === p.driverId)!.constructorId === teamId).reduce((s, p) => s + p.predictedPoints, 0),
   );
 }
 
 function TeamFeature({ s, flip }: { s: ConstructorStanding; flip: boolean }) {
+  const { constructorStandings, cumulativeByTeam, data, IS_DEMO, standingOf } = useData();
   const reduce = useReducedMotion();
   const t = s.team;
-  const pts = racePoints(t.id);
+  const pts = racePoints(t.id, data);
   const max = 43; // 25 + 18: the most a team can score in one race
   return (
     <article id={t.id} className="relative scroll-mt-20 overflow-hidden border-b border-line">
@@ -99,6 +101,7 @@ function TeamFeature({ s, flip }: { s: ConstructorStanding; flip: boolean }) {
 }
 
 export function Constructors() {
+  const { constructorStandings, cumulativeByTeam, data, IS_DEMO, standingOf } = useData();
   const [sel, setSel] = useState<string[]>(constructorStandings.slice(0, 3).map((s) => s.team.id));
   const toggle = (id: string) => setSel((x) => (x.includes(id) ? x.filter((y) => y !== id) : [...x, id].slice(-5)));
   return (
