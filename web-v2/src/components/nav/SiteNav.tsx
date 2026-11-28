@@ -12,6 +12,7 @@ export const NAV = [
   { href: '/championship', label: 'Championship' },
   { href: '/drivers', label: 'Drivers' },
   { href: '/constructors', label: 'Constructors' },
+  { href: '/model-lab', label: 'Model Lab' },
   { href: '/methodology', label: 'Methodology' },
 ];
 
