@@ -1,0 +1,16 @@
+feature,missing_count,missing_pct
+driver_circuit_avg_finish,256,27.20510095642933
+driver_avg_finish,96,10.201912858660998
+driver_win_rate,96,10.201912858660998
+driver_podium_rate,96,10.201912858660998
+driver_avg_points,96,10.201912858660998
+driver_last5_finish,96,10.201912858660998
+driver_last10_finish,96,10.201912858660998
+driver_dnf_rate,96,10.201912858660998
+driver_median_relative_pace,96,10.201912858660998
+constructor_circuit_avg_finish,92,9.77683315621679
+constructor_avg_finish,42,4.463336875664187
+constructor_avg_points,42,4.463336875664187
+constructor_podium_rate,42,4.463336875664187
+constructor_dnf_rate,42,4.463336875664187
+driver_circuit_appearances,0,0.0

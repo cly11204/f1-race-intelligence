@@ -1,0 +1,569 @@
+year,session_key,endpoint,file_path,rows,status,message,circuit,collected_at,successful
+2024,9472,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/laps.csv,1129,cached,Passed minimum validation,Sakhir,2026-11-27T23:49:19.138228+00:00,True
+2024,9472,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/stints.csv,63,cached,Passed minimum validation,Sakhir,2026-11-27T23:49:19.141833+00:00,True
+2024,9472,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/weather.csv,157,cached,Passed minimum validation,Sakhir,2026-11-27T23:49:19.144570+00:00,True
+2024,9472,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/pit.csv,43,cached,Passed minimum validation,Sakhir,2026-11-27T23:49:19.147005+00:00,True
+2024,9472,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/drivers.csv,20,cached,Passed minimum validation,Sakhir,2026-11-27T23:49:19.150190+00:00,True
+2024,9472,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/race_control.csv,71,cached,Passed minimum validation,Sakhir,2026-11-27T23:49:19.154662+00:00,True
+2024,9480,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9480/laps.csv,902,cached,Passed minimum validation,Jeddah,2026-11-27T23:49:19.162617+00:00,True
+2024,9480,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9480/stints.csv,39,cached,Passed minimum validation,Jeddah,2026-11-27T23:49:19.165851+00:00,True
+2024,9480,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9480/weather.csv,146,cached,Passed minimum validation,Jeddah,2026-11-27T23:49:19.167976+00:00,True
+2024,9480,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9480/pit.csv,19,cached,Passed minimum validation,Jeddah,2026-11-27T23:49:19.169955+00:00,True
+2024,9480,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9480/drivers.csv,20,cached,Passed minimum validation,Jeddah,2026-11-27T23:49:19.172457+00:00,True
+2024,9480,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9480/race_control.csv,68,cached,Passed minimum validation,Jeddah,2026-11-27T23:49:19.175089+00:00,True
+2024,9488,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9488/laps.csv,998,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:49:22.267713+00:00,True
+2024,9488,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9488/stints.csv,55,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:49:24.566598+00:00,True
+2024,9488,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9488/weather.csv,144,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:49:26.876701+00:00,True
+2024,9488,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9488/pit.csv,36,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:49:29.173604+00:00,True
+2024,9488,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9488/drivers.csv,19,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:49:31.469264+00:00,True
+2024,9488,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9488/race_control.csv,84,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:49:33.769716+00:00,True
+2024,9496,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9496/laps.csv,908,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:49:36.375411+00:00,True
+2024,9496,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9496/stints.csv,74,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:49:38.677575+00:00,True
+2024,9496,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9496/weather.csv,181,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:49:40.989209+00:00,True
+2024,9496,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9496/pit.csv,54,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:49:43.288038+00:00,True
+2024,9496,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9496/drivers.csv,20,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:49:45.586484+00:00,True
+2024,9496,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9496/race_control.csv,70,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:49:47.896124+00:00,True
+2024,9673,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9673/laps.csv,1033,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:49:50.477144+00:00,True
+2024,9673,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9673/stints.csv,60,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:49:52.780118+00:00,True
+2024,9673,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9673/weather.csv,165,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:49:55.086400+00:00,True
+2024,9673,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9673/pit.csv,40,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:49:57.389962+00:00,True
+2024,9673,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9673/drivers.csv,20,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:49:59.686686+00:00,True
+2024,9673,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9673/race_control.csv,58,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:50:01.982051+00:00,True
+2024,9507,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9507/laps.csv,1112,downloaded,Passed minimum validation,Miami,2026-11-27T23:50:04.592741+00:00,True
+2024,9507,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9507/stints.csv,48,downloaded,Passed minimum validation,Miami,2026-11-27T23:50:06.891656+00:00,True
+2024,9507,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9507/weather.csv,150,downloaded,Passed minimum validation,Miami,2026-11-27T23:50:09.207305+00:00,True
+2024,9507,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9507/pit.csv,28,downloaded,Passed minimum validation,Miami,2026-11-27T23:50:11.508431+00:00,True
+2024,9507,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9507/drivers.csv,20,downloaded,Passed minimum validation,Miami,2026-11-27T23:50:13.807749+00:00,True
+2024,9507,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9507/race_control.csv,77,downloaded,Passed minimum validation,Miami,2026-11-27T23:50:16.113489+00:00,True
+2024,9515,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9515/laps.csv,1239,downloaded,Passed minimum validation,Imola,2026-11-27T23:50:18.901484+00:00,True
+2024,9515,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9515/stints.csv,47,downloaded,Passed minimum validation,Imola,2026-11-27T23:50:21.202622+00:00,True
+2024,9515,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9515/weather.csv,143,downloaded,Passed minimum validation,Imola,2026-11-27T23:50:23.517506+00:00,True
+2024,9515,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9515/pit.csv,27,downloaded,Passed minimum validation,Imola,2026-11-27T23:50:25.983208+00:00,True
+2024,9515,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9515/drivers.csv,20,downloaded,Passed minimum validation,Imola,2026-11-27T23:50:28.297254+00:00,True
+2024,9515,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9515/race_control.csv,100,downloaded,Passed minimum validation,Imola,2026-11-27T23:50:30.666822+00:00,True
+2024,9523,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9523/laps.csv,1237,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:50:33.465621+00:00,True
+2024,9523,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9523/stints.csv,43,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:50:35.763004+00:00,True
+2024,9523,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9523/weather.csv,200,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:50:38.087948+00:00,True
+2024,9523,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9523/pit.csv,23,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:50:40.385801+00:00,True
+2024,9523,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9523/drivers.csv,20,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:50:42.689852+00:00,True
+2024,9523,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9523/race_control.csv,122,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:50:44.999281+00:00,True
+2024,9531,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9531/laps.csv,1272,downloaded,Passed minimum validation,Montreal,2026-11-27T23:50:47.847604+00:00,True
+2024,9531,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9531/stints.csv,62,downloaded,Passed minimum validation,Montreal,2026-11-27T23:50:50.144287+00:00,True
+2024,9531,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9531/weather.csv,113,downloaded,Passed minimum validation,Montreal,2026-11-27T23:50:52.449806+00:00,True
+2024,9531,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9531/pit.csv,42,downloaded,Passed minimum validation,Montreal,2026-11-27T23:50:54.756297+00:00,True
+2024,9531,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9531/drivers.csv,20,downloaded,Passed minimum validation,Montreal,2026-11-27T23:50:57.062145+00:00,True
+2024,9531,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9531/race_control.csv,130,downloaded,Passed minimum validation,Montreal,2026-11-27T23:50:59.367761+00:00,True
+2024,9539,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9539/laps.csv,1310,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:51:02.240999+00:00,True
+2024,9539,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9539/stints.csv,62,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:51:04.536247+00:00,True
+2024,9539,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9539/weather.csv,154,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:51:06.854540+00:00,True
+2024,9539,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9539/pit.csv,42,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:51:09.159797+00:00,True
+2024,9539,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9539/drivers.csv,20,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:51:11.460637+00:00,True
+2024,9539,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9539/race_control.csv,107,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:51:13.775894+00:00,True
+2024,9550,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9550/laps.csv,1407,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:51:16.713954+00:00,True
+2024,9550,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9550/stints.csv,65,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:51:19.019477+00:00,True
+2024,9550,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9550/weather.csv,143,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:51:21.319471+00:00,True
+2024,9550,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9550/pit.csv,45,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:51:23.617991+00:00,True
+2024,9550,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9550/drivers.csv,20,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:51:25.918874+00:00,True
+2024,9550,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9550/race_control.csv,125,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:51:28.226538+00:00,True
+2024,9558,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9558/laps.csv,962,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:51:30.853900+00:00,True
+2024,9558,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9558/stints.csv,65,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:51:33.153145+00:00,True
+2024,9558,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9558/weather.csv,147,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:51:35.472024+00:00,True
+2024,9558,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9558/pit.csv,45,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:51:37.772570+00:00,True
+2024,9558,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9558/drivers.csv,20,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:51:40.074457+00:00,True
+2024,9558,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9558/race_control.csv,110,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:51:42.379951+00:00,True
+2024,9566,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9566/laps.csv,1356,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:51:45.163994+00:00,True
+2024,9566,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9566/stints.csv,60,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:51:47.466579+00:00,True
+2024,9566,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9566/weather.csv,155,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:51:50.279537+00:00,True
+2024,9566,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9566/pit.csv,40,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:51:52.591085+00:00,True
+2024,9566,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9566/drivers.csv,20,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:51:54.896890+00:00,True
+2024,9566,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9566/race_control.csv,75,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:51:57.204058+00:00,True
+2024,9574,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9574/laps.csv,842,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:51:59.835979+00:00,True
+2024,9574,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9574/stints.csv,58,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:52:02.137831+00:00,True
+2024,9574,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9574/weather.csv,137,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:52:04.449380+00:00,True
+2024,9574,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9574/pit.csv,34,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:52:06.745780+00:00,True
+2024,9574,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9574/drivers.csv,20,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:52:09.101499+00:00,True
+2024,9574,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9574/race_control.csv,23,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:52:11.403151+00:00,True
+2024,9582,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9582/laps.csv,1426,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:52:14.212228+00:00,True
+2024,9582,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9582/stints.csv,46,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:52:16.507426+00:00,True
+2024,9582,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9582/weather.csv,153,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:52:18.826350+00:00,True
+2024,9582,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9582/pit.csv,26,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:52:21.127113+00:00,True
+2024,9582,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9582/drivers.csv,20,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:52:23.433170+00:00,True
+2024,9582,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9582/race_control.csv,84,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:52:25.742254+00:00,True
+2024,9590,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9590/laps.csv,1009,downloaded,Passed minimum validation,Monza,2026-11-27T23:52:28.382100+00:00,True
+2024,9590,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9590/stints.csv,50,downloaded,Passed minimum validation,Monza,2026-11-27T23:52:30.683040+00:00,True
+2024,9590,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9590/weather.csv,133,downloaded,Passed minimum validation,Monza,2026-11-27T23:52:33.062913+00:00,True
+2024,9590,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9590/pit.csv,30,downloaded,Passed minimum validation,Monza,2026-11-27T23:52:35.367064+00:00,True
+2024,9590,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9590/drivers.csv,20,downloaded,Passed minimum validation,Monza,2026-11-27T23:52:37.668030+00:00,True
+2024,9590,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9590/race_control.csv,61,downloaded,Passed minimum validation,Monza,2026-11-27T23:52:39.975264+00:00,True
+2024,9598,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9598/laps.csv,975,downloaded,Passed minimum validation,Baku,2026-11-27T23:52:42.579203+00:00,True
+2024,9598,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9598/stints.csv,42,downloaded,Passed minimum validation,Baku,2026-11-27T23:52:44.880273+00:00,True
+2024,9598,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9598/weather.csv,152,downloaded,Passed minimum validation,Baku,2026-11-27T23:52:47.191613+00:00,True
+2024,9598,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9598/pit.csv,22,downloaded,Passed minimum validation,Baku,2026-11-27T23:52:49.492196+00:00,True
+2024,9598,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9598/drivers.csv,20,downloaded,Passed minimum validation,Baku,2026-11-27T23:52:51.789345+00:00,True
+2024,9598,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9598/race_control.csv,115,downloaded,Passed minimum validation,Baku,2026-11-27T23:52:54.098647+00:00,True
+2024,9606,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9606/laps.csv,1179,downloaded,Passed minimum validation,Singapore,2026-11-27T23:52:56.902329+00:00,True
+2024,9606,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9606/stints.csv,43,downloaded,Passed minimum validation,Singapore,2026-11-27T23:52:59.203147+00:00,True
+2024,9606,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9606/weather.csv,160,downloaded,Passed minimum validation,Singapore,2026-11-27T23:53:01.514542+00:00,True
+2024,9606,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9606/pit.csv,23,downloaded,Passed minimum validation,Singapore,2026-11-27T23:53:03.811945+00:00,True
+2024,9606,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9606/drivers.csv,20,downloaded,Passed minimum validation,Singapore,2026-11-27T23:53:06.112272+00:00,True
+2024,9606,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9606/race_control.csv,63,downloaded,Passed minimum validation,Singapore,2026-11-27T23:53:08.414555+00:00,True
+2024,9617,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9617/laps.csv,1059,downloaded,Passed minimum validation,Austin,2026-11-27T23:53:11.060869+00:00,True
+2024,9617,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9617/stints.csv,43,downloaded,Passed minimum validation,Austin,2026-11-27T23:53:13.363109+00:00,True
+2024,9617,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9617/weather.csv,155,downloaded,Passed minimum validation,Austin,2026-11-27T23:53:15.669032+00:00,True
+2024,9617,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9617/pit.csv,23,downloaded,Passed minimum validation,Austin,2026-11-27T23:53:17.972242+00:00,True
+2024,9617,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9617/drivers.csv,20,downloaded,Passed minimum validation,Austin,2026-11-27T23:53:20.277254+00:00,True
+2024,9617,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9617/race_control.csv,120,downloaded,Passed minimum validation,Austin,2026-11-27T23:53:22.585901+00:00,True
+2024,9625,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9625/laps.csv,1216,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:53:25.423218+00:00,True
+2024,9625,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9625/stints.csv,41,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:53:27.720343+00:00,True
+2024,9625,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9625/weather.csv,159,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:53:30.041268+00:00,True
+2024,9625,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9625/pit.csv,21,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:53:32.342701+00:00,True
+2024,9625,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9625/drivers.csv,20,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:53:34.640690+00:00,True
+2024,9625,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9625/race_control.csv,120,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:53:36.953855+00:00,True
+2024,9636,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9636/laps.csv,1137,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:53:39.724568+00:00,True
+2024,9636,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9636/stints.csv,54,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:53:42.025821+00:00,True
+2024,9636,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9636/weather.csv,201,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:53:44.339159+00:00,True
+2024,9636,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9636/pit.csv,35,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:53:46.641560+00:00,True
+2024,9636,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9636/drivers.csv,20,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:53:48.943053+00:00,True
+2024,9636,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9636/race_control.csv,111,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:53:51.253717+00:00,True
+2024,9644,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9644/laps.csv,940,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:53:53.968686+00:00,True
+2024,9644,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9644/stints.csv,59,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:53:56.265074+00:00,True
+2024,9644,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9644/weather.csv,143,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:53:58.571442+00:00,True
+2024,9644,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9644/pit.csv,39,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:54:00.869324+00:00,True
+2024,9644,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9644/drivers.csv,20,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:54:03.176632+00:00,True
+2024,9644,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9644/race_control.csv,37,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:54:05.483177+00:00,True
+2024,9655,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9655/laps.csv,944,downloaded,Passed minimum validation,Lusail,2026-11-27T23:54:08.132044+00:00,True
+2024,9655,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9655/stints.csv,82,downloaded,Passed minimum validation,Lusail,2026-11-27T23:54:10.435092+00:00,True
+2024,9655,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9655/weather.csv,151,downloaded,Passed minimum validation,Lusail,2026-11-27T23:54:12.752725+00:00,True
+2024,9655,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9655/pit.csv,60,downloaded,Passed minimum validation,Lusail,2026-11-27T23:54:15.065134+00:00,True
+2024,9655,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9655/drivers.csv,20,downloaded,Passed minimum validation,Lusail,2026-11-27T23:54:17.367429+00:00,True
+2024,9655,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9655/race_control.csv,112,downloaded,Passed minimum validation,Lusail,2026-11-27T23:54:19.678676+00:00,True
+2024,9662,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9662/laps.csv,1037,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-27T23:54:22.295706+00:00,True
+2024,9662,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9662/stints.csv,48,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-27T23:54:24.590663+00:00,True
+2024,9662,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9662/weather.csv,148,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-27T23:54:26.900835+00:00,True
+2024,9662,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9662/pit.csv,28,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-27T23:54:29.202241+00:00,True
+2024,9662,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9662/drivers.csv,20,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-27T23:54:31.503414+00:00,True
+2024,9662,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9662/race_control.csv,131,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-27T23:54:33.814437+00:00,True
+2025,9693,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9693/laps.csv,928,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:54:36.408739+00:00,True
+2025,9693,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9693/stints.csv,106,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:54:38.706666+00:00,True
+2025,9693,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9693/weather.csv,178,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:54:41.015391+00:00,True
+2025,9693,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9693/pit.csv,82,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:54:43.319056+00:00,True
+2025,9693,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9693/drivers.csv,20,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:54:45.618524+00:00,True
+2025,9693,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9693/race_control.csv,115,downloaded,Passed minimum validation,Melbourne,2026-11-27T23:54:47.927658+00:00,True
+2025,9998,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9998/laps.csv,1066,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:54:50.690225+00:00,True
+2025,9998,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9998/stints.csv,45,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:54:52.992116+00:00,True
+2025,9998,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9998/weather.csv,154,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:54:55.306765+00:00,True
+2025,9998,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9998/pit.csv,25,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:54:57.609223+00:00,True
+2025,9998,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9998/drivers.csv,20,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:54:59.904042+00:00,True
+2025,9998,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9998/race_control.csv,58,downloaded,Passed minimum validation,Shanghai,2026-11-27T23:55:02.210309+00:00,True
+2025,10006,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10006/laps.csv,1059,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:55:04.839555+00:00,True
+2025,10006,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10006/stints.csv,41,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:55:07.134956+00:00,True
+2025,10006,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10006/weather.csv,140,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:55:09.467547+00:00,True
+2025,10006,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10006/pit.csv,21,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:55:11.902494+00:00,True
+2025,10006,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10006/drivers.csv,20,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:55:14.196839+00:00,True
+2025,10006,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10006/race_control.csv,25,downloaded,Passed minimum validation,Suzuka,2026-11-27T23:55:16.494772+00:00,True
+2025,10014,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10014/laps.csv,1129,downloaded,Passed minimum validation,Sakhir,2026-11-27T23:55:19.133732+00:00,True
+2025,10014,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10014/stints.csv,62,downloaded,Passed minimum validation,Sakhir,2026-11-27T23:55:21.437263+00:00,True
+2025,10014,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10014/weather.csv,158,downloaded,Passed minimum validation,Sakhir,2026-11-27T23:55:23.759155+00:00,True
+2025,10014,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10014/pit.csv,42,downloaded,Passed minimum validation,Sakhir,2026-11-27T23:55:26.067618+00:00,True
+2025,10014,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10014/drivers.csv,20,downloaded,Passed minimum validation,Sakhir,2026-11-27T23:55:28.368556+00:00,True
+2025,10014,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10014/race_control.csv,93,downloaded,Passed minimum validation,Sakhir,2026-11-27T23:55:30.675662+00:00,True
+2025,10022,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10022/laps.csv,899,downloaded,Passed minimum validation,Jeddah,2026-11-27T23:55:33.261756+00:00,True
+2025,10022,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10022/stints.csv,39,downloaded,Passed minimum validation,Jeddah,2026-11-27T23:55:35.567308+00:00,True
+2025,10022,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10022/weather.csv,142,downloaded,Passed minimum validation,Jeddah,2026-11-27T23:55:37.914563+00:00,True
+2025,10022,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10022/pit.csv,19,downloaded,Passed minimum validation,Jeddah,2026-11-27T23:55:40.226284+00:00,True
+2025,10022,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10022/drivers.csv,20,downloaded,Passed minimum validation,Jeddah,2026-11-27T23:55:42.540925+00:00,True
+2025,10022,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10022/race_control.csv,67,downloaded,Passed minimum validation,Jeddah,2026-11-27T23:55:44.849253+00:00,True
+2025,10033,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10033/laps.csv,559,downloaded,Passed minimum validation,Miami,2026-11-27T23:55:47.425078+00:00,True
+2025,10033,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10033/stints.csv,38,downloaded,Passed minimum validation,Miami,2026-11-27T23:55:49.727086+00:00,True
+2025,10033,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10033/weather.csv,149,downloaded,Passed minimum validation,Miami,2026-11-27T23:55:52.045079+00:00,True
+2025,10033,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10033/pit.csv,18,downloaded,Passed minimum validation,Miami,2026-11-27T23:55:54.336701+00:00,True
+2025,10033,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10033/drivers.csv,20,downloaded,Passed minimum validation,Miami,2026-11-27T23:55:56.638907+00:00,True
+2025,10033,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10033/race_control.csv,78,downloaded,Passed minimum validation,Miami,2026-11-27T23:55:58.947516+00:00,True
+2025,9987,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9987/laps.csv,1207,downloaded,Passed minimum validation,Imola,2026-11-27T23:56:01.797409+00:00,True
+2025,9987,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9987/stints.csv,57,downloaded,Passed minimum validation,Imola,2026-11-27T23:56:04.093882+00:00,True
+2025,9987,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9987/weather.csv,150,downloaded,Passed minimum validation,Imola,2026-11-27T23:56:06.404809+00:00,True
+2025,9987,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9987/pit.csv,37,downloaded,Passed minimum validation,Imola,2026-11-27T23:56:08.705015+00:00,True
+2025,9987,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9987/drivers.csv,20,downloaded,Passed minimum validation,Imola,2026-11-27T23:56:11.005819+00:00,True
+2025,9987,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9987/race_control.csv,46,downloaded,Passed minimum validation,Imola,2026-11-27T23:56:13.311876+00:00,True
+2025,9979,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9979/laps.csv,1425,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:56:16.374974+00:00,True
+2025,9979,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9979/stints.csv,59,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:56:18.679809+00:00,True
+2025,9979,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9979/weather.csv,160,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:56:21.010970+00:00,True
+2025,9979,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9979/pit.csv,40,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:56:23.440081+00:00,True
+2025,9979,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9979/drivers.csv,20,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:56:25.749240+00:00,True
+2025,9979,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9979/race_control.csv,198,downloaded,Passed minimum validation,Monte Carlo,2026-11-27T23:56:28.070427+00:00,True
+2025,9971,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9971/laps.csv,1204,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:56:30.868453+00:00,True
+2025,9971,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9971/stints.csv,73,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:56:33.170930+00:00,True
+2025,9971,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9971/weather.csv,155,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:56:35.478619+00:00,True
+2025,9971,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9971/pit.csv,54,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:56:37.778046+00:00,True
+2025,9971,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9971/drivers.csv,19,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:56:40.081686+00:00,True
+2025,9971,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9971/race_control.csv,102,downloaded,Passed minimum validation,Catalunya,2026-11-27T23:56:42.389300+00:00,True
+2025,9963,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9963/laps.csv,1349,downloaded,Passed minimum validation,Montreal,2026-11-27T23:56:45.208117+00:00,True
+2025,9963,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9963/stints.csv,102,downloaded,Passed minimum validation,Montreal,2026-11-27T23:56:47.513307+00:00,True
+2025,9963,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9963/weather.csv,167,downloaded,Passed minimum validation,Montreal,2026-11-27T23:56:49.829603+00:00,True
+2025,9963,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9963/pit.csv,82,downloaded,Passed minimum validation,Montreal,2026-11-27T23:56:52.142535+00:00,True
+2025,9963,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9963/drivers.csv,20,downloaded,Passed minimum validation,Montreal,2026-11-27T23:56:54.452205+00:00,True
+2025,9963,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9963/race_control.csv,98,downloaded,Passed minimum validation,Montreal,2026-11-27T23:56:56.767058+00:00,True
+2025,9955,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9955/laps.csv,1128,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:56:59.389444+00:00,True
+2025,9955,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9955/stints.csv,52,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:57:01.689864+00:00,True
+2025,9955,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9955/weather.csv,161,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:57:03.995933+00:00,True
+2025,9955,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9955/pit.csv,32,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:57:06.302060+00:00,True
+2025,9955,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9955/drivers.csv,20,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:57:08.606805+00:00,True
+2025,9955,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9955/race_control.csv,119,downloaded,Passed minimum validation,Spielberg,2026-11-27T23:57:10.923966+00:00,True
+2025,9947,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9947/laps.csv,827,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:57:13.573585+00:00,True
+2025,9947,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9947/stints.csv,55,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:57:15.897315+00:00,True
+2025,9947,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9947/weather.csv,155,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:57:18.212168+00:00,True
+2025,9947,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9947/pit.csv,35,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:57:20.515329+00:00,True
+2025,9947,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9947/drivers.csv,20,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:57:22.816478+00:00,True
+2025,9947,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9947/race_control.csv,158,downloaded,Passed minimum validation,Silverstone,2026-11-27T23:57:25.139503+00:00,True
+2025,9939,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9939/laps.csv,879,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:57:27.747160+00:00,True
+2025,9939,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9939/stints.csv,60,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:57:30.051446+00:00,True
+2025,9939,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9939/weather.csv,223,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:57:32.362832+00:00,True
+2025,9939,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9939/pit.csv,26,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:57:34.663104+00:00,True
+2025,9939,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9939/drivers.csv,20,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:57:36.966979+00:00,True
+2025,9939,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9939/race_control.csv,117,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-27T23:57:39.279647+00:00,True
+2025,9928,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9928/laps.csv,1369,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:57:42.097255+00:00,True
+2025,9928,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9928/stints.csv,49,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:57:44.395796+00:00,True
+2025,9928,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9928/weather.csv,136,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:57:46.712177+00:00,True
+2025,9928,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9928/pit.csv,29,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:57:49.013753+00:00,True
+2025,9928,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9928/drivers.csv,20,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:57:51.317092+00:00,True
+2025,9928,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9928/race_control.csv,95,downloaded,Passed minimum validation,Hungaroring,2026-11-27T23:57:53.617575+00:00,True
+2025,9920,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9920/laps.csv,1365,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:57:56.425669+00:00,True
+2025,9920,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9920/stints.csv,60,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:57:58.729051+00:00,True
+2025,9920,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9920/weather.csv,159,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:58:01.049650+00:00,True
+2025,9920,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9920/pit.csv,40,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:58:03.357175+00:00,True
+2025,9920,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9920/drivers.csv,20,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:58:05.665210+00:00,True
+2025,9920,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9920/race_control.csv,110,downloaded,Passed minimum validation,Zandvoort,2026-11-27T23:58:07.977504+00:00,True
+2025,9912,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9912/laps.csv,976,downloaded,Passed minimum validation,Monza,2026-11-27T23:58:10.586298+00:00,True
+2025,9912,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9912/stints.csv,39,downloaded,Passed minimum validation,Monza,2026-11-27T23:58:12.883741+00:00,True
+2025,9912,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9912/weather.csv,144,downloaded,Passed minimum validation,Monza,2026-11-27T23:58:15.201312+00:00,True
+2025,9912,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9912/pit.csv,19,downloaded,Passed minimum validation,Monza,2026-11-27T23:58:17.500558+00:00,True
+2025,9912,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9912/drivers.csv,20,downloaded,Passed minimum validation,Monza,2026-11-27T23:58:19.802900+00:00,True
+2025,9912,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9912/race_control.csv,73,downloaded,Passed minimum validation,Monza,2026-11-27T23:58:22.115355+00:00,True
+2025,9904,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9904/laps.csv,968,downloaded,Passed minimum validation,Baku,2026-11-27T23:58:24.750165+00:00,True
+2025,9904,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9904/stints.csv,41,downloaded,Passed minimum validation,Baku,2026-11-27T23:58:27.053406+00:00,True
+2025,9904,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9904/weather.csv,156,downloaded,Passed minimum validation,Baku,2026-11-27T23:58:29.367642+00:00,True
+2025,9904,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9904/pit.csv,21,downloaded,Passed minimum validation,Baku,2026-11-27T23:58:31.673500+00:00,True
+2025,9904,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9904/drivers.csv,20,downloaded,Passed minimum validation,Baku,2026-11-27T23:58:33.980795+00:00,True
+2025,9904,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9904/race_control.csv,73,downloaded,Passed minimum validation,Baku,2026-11-27T23:58:36.286240+00:00,True
+2025,9896,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9896/laps.csv,1229,downloaded,Passed minimum validation,Singapore,2026-11-27T23:58:39.079942+00:00,True
+2025,9896,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9896/stints.csv,43,downloaded,Passed minimum validation,Singapore,2026-11-27T23:58:41.380398+00:00,True
+2025,9896,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9896/weather.csv,161,downloaded,Passed minimum validation,Singapore,2026-11-27T23:58:43.687558+00:00,True
+2025,9896,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9896/pit.csv,23,downloaded,Passed minimum validation,Singapore,2026-11-27T23:58:46.449349+00:00,True
+2025,9896,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9896/drivers.csv,20,downloaded,Passed minimum validation,Singapore,2026-11-27T23:58:48.751677+00:00,True
+2025,9896,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9896/race_control.csv,121,downloaded,Passed minimum validation,Singapore,2026-11-27T23:58:51.066196+00:00,True
+2025,9888,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9888/laps.csv,1067,downloaded,Passed minimum validation,Austin,2026-11-27T23:58:53.814990+00:00,True
+2025,9888,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9888/stints.csv,41,downloaded,Passed minimum validation,Austin,2026-11-27T23:58:56.114983+00:00,True
+2025,9888,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9888/weather.csv,154,downloaded,Passed minimum validation,Austin,2026-11-27T23:58:58.438995+00:00,True
+2025,9888,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9888/pit.csv,21,downloaded,Passed minimum validation,Austin,2026-11-27T23:59:00.742918+00:00,True
+2025,9888,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9888/drivers.csv,20,downloaded,Passed minimum validation,Austin,2026-11-27T23:59:03.047905+00:00,True
+2025,9888,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9888/race_control.csv,81,downloaded,Passed minimum validation,Austin,2026-11-27T23:59:05.361900+00:00,True
+2025,9877,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9877/laps.csv,1266,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:59:08.164923+00:00,True
+2025,9877,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9877/stints.csv,47,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:59:10.466447+00:00,True
+2025,9877,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9877/weather.csv,162,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:59:12.782523+00:00,True
+2025,9877,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9877/pit.csv,27,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:59:15.085150+00:00,True
+2025,9877,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9877/drivers.csv,20,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:59:17.388405+00:00,True
+2025,9877,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9877/race_control.csv,78,downloaded,Passed minimum validation,Mexico City,2026-11-27T23:59:19.693279+00:00,True
+2025,9869,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9869/laps.csv,1252,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:59:22.505995+00:00,True
+2025,9869,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9869/stints.csv,57,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:59:24.805896+00:00,True
+2025,9869,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9869/weather.csv,152,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:59:27.121151+00:00,True
+2025,9869,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9869/pit.csv,37,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:59:29.429503+00:00,True
+2025,9869,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9869/drivers.csv,20,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:59:31.739157+00:00,True
+2025,9869,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9869/race_control.csv,58,downloaded,Passed minimum validation,Interlagos,2026-11-27T23:59:34.044470+00:00,True
+2025,9858,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9858/laps.csv,888,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:59:36.640130+00:00,True
+2025,9858,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9858/stints.csv,44,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:59:38.939803+00:00,True
+2025,9858,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9858/weather.csv,141,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:59:41.251823+00:00,True
+2025,9858,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9858/pit.csv,23,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:59:43.548322+00:00,True
+2025,9858,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9858/drivers.csv,20,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:59:45.914659+00:00,True
+2025,9858,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9858/race_control.csv,63,downloaded,Passed minimum validation,Las Vegas,2026-11-27T23:59:48.270191+00:00,True
+2025,9850,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9850/laps.csv,1070,downloaded,Passed minimum validation,Lusail,2026-11-27T23:59:50.920419+00:00,True
+2025,9850,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9850/stints.csv,61,downloaded,Passed minimum validation,Lusail,2026-11-27T23:59:53.221821+00:00,True
+2025,9850,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9850/weather.csv,149,downloaded,Passed minimum validation,Lusail,2026-11-27T23:59:55.537628+00:00,True
+2025,9850,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9850/pit.csv,41,downloaded,Passed minimum validation,Lusail,2026-11-27T23:59:57.838757+00:00,True
+2025,9850,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9850/drivers.csv,20,downloaded,Passed minimum validation,Lusail,2026-11-28T00:00:00.137916+00:00,True
+2025,9850,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9850/race_control.csv,81,downloaded,Passed minimum validation,Lusail,2026-11-28T00:00:02.447542+00:00,True
+2025,9839,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9839/laps.csv,1156,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:00:05.064678+00:00,True
+2025,9839,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9839/stints.csv,47,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:00:07.367360+00:00,True
+2025,9839,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9839/weather.csv,154,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:00:09.685754+00:00,True
+2025,9839,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9839/pit.csv,27,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:00:11.995091+00:00,True
+2025,9839,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9839/drivers.csv,20,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:00:14.304142+00:00,True
+2025,9839,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9839/race_control.csv,109,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:00:16.618543+00:00,True
+2026,11234,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11234/laps.csv,1008,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:00:19.243114+00:00,True
+2026,11234,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11234/stints.csv,53,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:00:21.547057+00:00,True
+2026,11234,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11234/weather.csv,148,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:00:23.860767+00:00,True
+2026,11234,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11234/pit.csv,26,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:00:26.163568+00:00,True
+2026,11234,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11234/drivers.csv,22,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:00:28.469521+00:00,True
+2026,11234,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11234/race_control.csv,169,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:00:30.781440+00:00,True
+2026,11245,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11245/laps.csv,924,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:00:33.456244+00:00,True
+2026,11245,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11245/stints.csv,41,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:00:35.753191+00:00,True
+2026,11245,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11245/weather.csv,152,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:00:38.064741+00:00,True
+2026,11245,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11245/pit.csv,19,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:00:40.370650+00:00,True
+2026,11245,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11245/drivers.csv,22,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:00:42.669937+00:00,True
+2026,11245,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11245/race_control.csv,88,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:00:44.972268+00:00,True
+2026,11253,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11253/laps.csv,1108,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:00:47.764091+00:00,True
+2026,11253,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11253/stints.csv,51,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:00:50.057533+00:00,True
+2026,11253,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11253/weather.csv,156,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:00:52.374850+00:00,True
+2026,11253,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11253/pit.csv,29,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:00:54.679143+00:00,True
+2026,11253,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11253/drivers.csv,22,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:00:56.981133+00:00,True
+2026,11253,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11253/race_control.csv,49,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:00:59.288029+00:00,True
+2026,11261,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11261/drivers.csv,22,downloaded,Passed minimum validation,Sakhir,2026-11-28T00:01:10.804257+00:00,True
+2026,11269,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11269/drivers.csv,22,downloaded,Passed minimum validation,Jeddah,2026-11-28T00:01:24.614557+00:00,True
+2026,11280,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11280/laps.csv,1042,downloaded,Passed minimum validation,Miami,2026-11-28T00:01:29.531210+00:00,True
+2026,11280,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11280/stints.csv,44,downloaded,Passed minimum validation,Miami,2026-11-28T00:01:31.825059+00:00,True
+2026,11280,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11280/weather.csv,168,downloaded,Passed minimum validation,Miami,2026-11-28T00:01:34.155359+00:00,True
+2026,11280,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11280/pit.csv,22,downloaded,Passed minimum validation,Miami,2026-11-28T00:01:36.460406+00:00,True
+2026,11280,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11280/drivers.csv,22,downloaded,Passed minimum validation,Miami,2026-11-28T00:01:38.766120+00:00,True
+2026,11280,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11280/race_control.csv,178,downloaded,Passed minimum validation,Miami,2026-11-28T00:01:41.086679+00:00,True
+2026,11291,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11291/laps.csv,1212,downloaded,Passed minimum validation,Montreal,2026-11-28T00:01:44.095981+00:00,True
+2026,11291,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11291/stints.csv,56,downloaded,Passed minimum validation,Montreal,2026-11-28T00:01:46.402093+00:00,True
+2026,11291,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11291/weather.csv,160,downloaded,Passed minimum validation,Montreal,2026-11-28T00:01:48.723360+00:00,True
+2026,11291,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11291/pit.csv,34,downloaded,Passed minimum validation,Montreal,2026-11-28T00:01:51.029229+00:00,True
+2026,11291,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11291/drivers.csv,22,downloaded,Passed minimum validation,Montreal,2026-11-28T00:01:53.328968+00:00,True
+2026,11291,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11291/race_control.csv,287,downloaded,Passed minimum validation,Montreal,2026-11-28T00:01:55.650351+00:00,True
+2026,11299,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11299/laps.csv,1452,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:01:58.515446+00:00,True
+2026,11299,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11299/stints.csv,108,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:02:00.814531+00:00,True
+2026,11299,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11299/weather.csv,208,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:02:03.137203+00:00,True
+2026,11299,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11299/pit.csv,86,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:02:05.447362+00:00,True
+2026,11299,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11299/drivers.csv,22,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:02:07.750351+00:00,True
+2026,11299,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11299/race_control.csv,269,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:02:10.068507+00:00,True
+2026,11307,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11307/laps.csv,1241,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:02:12.859901+00:00,True
+2026,11307,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11307/stints.csv,70,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:02:15.161028+00:00,True
+2026,11307,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11307/weather.csv,150,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:02:17.470808+00:00,True
+2026,11307,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11307/pit.csv,48,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:02:19.770303+00:00,True
+2026,11307,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11307/drivers.csv,22,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:02:22.078528+00:00,True
+2026,11307,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11307/race_control.csv,179,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:02:24.402233+00:00,True
+2026,11315,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11315/laps.csv,1342,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:02:27.250149+00:00,True
+2026,11315,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11315/stints.csv,63,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:02:29.550011+00:00,True
+2026,11315,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11315/weather.csv,149,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:02:31.855158+00:00,True
+2026,11315,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11315/pit.csv,41,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:02:34.164824+00:00,True
+2026,11315,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11315/drivers.csv,22,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:02:36.469457+00:00,True
+2026,11315,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11315/race_control.csv,213,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:02:38.794244+00:00,True
+2026,11326,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11326/laps.csv,1114,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:02:41.613433+00:00,True
+2026,11326,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11326/stints.csv,73,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:02:43.910473+00:00,True
+2026,11326,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11326/weather.csv,156,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:02:46.222458+00:00,True
+2026,11326,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11326/pit.csv,51,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:02:48.529225+00:00,True
+2026,11326,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11326/drivers.csv,22,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:02:50.836029+00:00,True
+2026,11326,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11326/race_control.csv,250,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:02:53.154595+00:00,True
+2026,11334,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11334/laps.csv,875,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:02:55.795356+00:00,True
+2026,11334,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11334/stints.csv,51,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:02:58.100047+00:00,True
+2026,11334,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11334/weather.csv,146,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:03:00.411573+00:00,True
+2026,11334,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11334/pit.csv,28,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:03:02.713382+00:00,True
+2026,11334,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11334/drivers.csv,22,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:03:05.014021+00:00,True
+2026,11334,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11334/race_control.csv,151,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:03:07.327010+00:00,True
+2026,11342,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11342/laps.csv,1432,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:03:10.162651+00:00,True
+2026,11342,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11342/stints.csv,67,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:03:12.477917+00:00,True
+2026,11342,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11342/weather.csv,156,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:03:14.920564+00:00,True
+2026,11342,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11342/pit.csv,45,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:03:17.231127+00:00,True
+2026,11342,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11342/drivers.csv,22,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:03:19.530932+00:00,True
+2026,11342,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11342/race_control.csv,81,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:03:21.841479+00:00,True
+2026,11353,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11353/laps.csv,1372,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:03:24.720544+00:00,True
+2026,11353,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11353/stints.csv,87,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:03:27.024787+00:00,True
+2026,11353,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11353/weather.csv,191,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:03:29.343074+00:00,True
+2026,11353,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11353/pit.csv,65,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:03:31.648494+00:00,True
+2026,11353,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11353/drivers.csv,22,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:03:33.951537+00:00,True
+2026,11353,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11353/race_control.csv,333,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:03:36.288421+00:00,True
+2026,11361,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11361/laps.csv,1055,downloaded,Passed minimum validation,Monza,2026-11-28T00:03:39.017101+00:00,True
+2026,11361,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11361/stints.csv,52,downloaded,Passed minimum validation,Monza,2026-11-28T00:03:41.318165+00:00,True
+2026,11361,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11361/weather.csv,176,downloaded,Passed minimum validation,Monza,2026-11-28T00:03:43.788260+00:00,True
+2026,11361,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11361/pit.csv,30,downloaded,Passed minimum validation,Monza,2026-11-28T00:03:46.094085+00:00,True
+2026,11361,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11361/drivers.csv,22,downloaded,Passed minimum validation,Monza,2026-11-28T00:03:48.405188+00:00,True
+2026,11361,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11361/race_control.csv,158,downloaded,Passed minimum validation,Monza,2026-11-28T00:03:50.721548+00:00,True
+2026,11369,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11369/laps.csv,1109,downloaded,Passed minimum validation,Madring,2026-11-28T00:03:53.564078+00:00,True
+2026,11369,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11369/stints.csv,47,downloaded,Passed minimum validation,Madring,2026-11-28T00:03:55.911998+00:00,True
+2026,11369,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11369/weather.csv,161,downloaded,Passed minimum validation,Madring,2026-11-28T00:03:58.223499+00:00,True
+2026,11369,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11369/pit.csv,25,downloaded,Passed minimum validation,Madring,2026-11-28T00:04:00.522952+00:00,True
+2026,11369,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11369/drivers.csv,22,downloaded,Passed minimum validation,Madring,2026-11-28T00:04:02.825171+00:00,True
+2026,11369,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11369/race_control.csv,185,downloaded,Passed minimum validation,Madring,2026-11-28T00:04:05.142178+00:00,True
+2026,11377,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11377/laps.csv,983,downloaded,Passed minimum validation,Baku,2026-11-28T00:04:08.168058+00:00,True
+2026,11377,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11377/stints.csv,58,downloaded,Passed minimum validation,Baku,2026-11-28T00:04:10.468417+00:00,True
+2026,11377,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11377/weather.csv,168,downloaded,Passed minimum validation,Baku,2026-11-28T00:04:12.775279+00:00,True
+2026,11377,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11377/pit.csv,36,downloaded,Passed minimum validation,Baku,2026-11-28T00:04:15.080341+00:00,True
+2026,11377,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11377/drivers.csv,22,downloaded,Passed minimum validation,Baku,2026-11-28T00:04:17.388188+00:00,True
+2026,11377,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11377/race_control.csv,141,downloaded,Passed minimum validation,Baku,2026-11-28T00:04:19.696116+00:00,True
+2026,11731,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11731/laps.csv,1145,downloaded,Passed minimum validation,Kuala Lumpur,2026-11-28T00:04:22.674497+00:00,True
+2026,11731,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11731/stints.csv,97,downloaded,Passed minimum validation,Kuala Lumpur,2026-11-28T00:04:24.972008+00:00,True
+2026,11731,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11731/weather.csv,254,downloaded,Passed minimum validation,Kuala Lumpur,2026-11-28T00:04:27.284106+00:00,True
+2026,11731,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11731/pit.csv,73,downloaded,Passed minimum validation,Kuala Lumpur,2026-11-28T00:04:29.588265+00:00,True
+2026,11731,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11731/drivers.csv,22,downloaded,Passed minimum validation,Kuala Lumpur,2026-11-28T00:04:31.887217+00:00,True
+2026,11731,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11731/race_control.csv,328,downloaded,Passed minimum validation,Kuala Lumpur,2026-11-28T00:04:34.211352+00:00,True
+2026,11388,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11388/laps.csv,1240,downloaded,Passed minimum validation,Singapore,2026-11-28T00:04:37.088317+00:00,True
+2026,11388,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11388/stints.csv,47,downloaded,Passed minimum validation,Singapore,2026-11-28T00:04:39.408975+00:00,True
+2026,11388,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11388/weather.csv,160,downloaded,Passed minimum validation,Singapore,2026-11-28T00:04:41.714325+00:00,True
+2026,11388,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11388/pit.csv,25,downloaded,Passed minimum validation,Singapore,2026-11-28T00:04:44.016462+00:00,True
+2026,11388,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11388/drivers.csv,22,downloaded,Passed minimum validation,Singapore,2026-11-28T00:04:46.315750+00:00,True
+2026,11388,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11388/race_control.csv,155,downloaded,Passed minimum validation,Singapore,2026-11-28T00:04:48.629429+00:00,True
+2026,11396,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11396/laps.csv,1166,downloaded,Passed minimum validation,Austin,2026-11-28T00:04:51.447187+00:00,True
+2026,11396,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11396/stints.csv,54,downloaded,Passed minimum validation,Austin,2026-11-28T00:04:53.750243+00:00,True
+2026,11396,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11396/weather.csv,159,downloaded,Passed minimum validation,Austin,2026-11-28T00:04:56.509305+00:00,True
+2026,11396,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11396/pit.csv,32,downloaded,Passed minimum validation,Austin,2026-11-28T00:04:58.812070+00:00,True
+2026,11396,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11396/drivers.csv,22,downloaded,Passed minimum validation,Austin,2026-11-28T00:05:01.115742+00:00,True
+2026,11396,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11396/race_control.csv,173,downloaded,Passed minimum validation,Austin,2026-11-28T00:05:03.424099+00:00,True
+2026,11404,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11404/laps.csv,1369,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:05:06.294475+00:00,True
+2026,11404,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11404/stints.csv,80,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:05:08.593057+00:00,True
+2026,11404,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11404/weather.csv,205,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:05:10.925471+00:00,True
+2026,11404,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11404/pit.csv,67,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:05:13.230171+00:00,True
+2026,11404,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11404/drivers.csv,22,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:05:15.527302+00:00,True
+2026,11404,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11404/race_control.csv,169,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:05:17.843426+00:00,True
+2026,11412,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11412/laps.csv,1437,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:05:20.716620+00:00,True
+2026,11412,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11412/stints.csv,80,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:05:23.022959+00:00,True
+2026,11412,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11412/weather.csv,160,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:05:25.337560+00:00,True
+2026,11412,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11412/pit.csv,58,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:05:27.645605+00:00,True
+2026,11412,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11412/drivers.csv,22,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:05:29.950135+00:00,True
+2026,11412,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11412/race_control.csv,212,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:05:32.262916+00:00,True
+2026,11420,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11420/laps.csv,989,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:05:34.896448+00:00,True
+2026,11420,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11420/stints.csv,45,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:05:37.192037+00:00,True
+2026,11420,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11420/weather.csv,148,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:05:39.506845+00:00,True
+2026,11420,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11420/pit.csv,23,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:05:41.807113+00:00,True
+2026,11420,drivers,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11420/drivers.csv,22,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:05:44.108839+00:00,True
+2026,11420,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11420/race_control.csv,110,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:05:46.417426+00:00,True
+2024,9472,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/position.csv,698,downloaded,Passed minimum validation,Sakhir,2026-11-28T00:05:53.336647+00:00,True
+2024,9472,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/intervals.csv,29844,downloaded,Passed minimum validation,Sakhir,2026-11-28T00:05:57.295808+00:00,True
+2024,9480,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9480/position.csv,229,cached,Passed minimum validation,Jeddah,2026-11-28T00:05:57.301709+00:00,True
+2024,9480,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9480/intervals.csv,21328,cached,Passed minimum validation,Jeddah,2026-11-28T00:05:57.316276+00:00,True
+2024,9488,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9488/position.csv,442,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:05:59.620776+00:00,True
+2024,9488,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9488/intervals.csv,20689,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:06:03.365274+00:00,True
+2024,9496,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9496/position.csv,443,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:06:05.683422+00:00,True
+2024,9496,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9496/intervals.csv,21163,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:06:09.380795+00:00,True
+2024,9673,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9673/position.csv,617,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:06:11.767036+00:00,True
+2024,9673,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9673/intervals.csv,21746,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:06:15.731324+00:00,True
+2024,9507,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9507/position.csv,403,downloaded,Passed minimum validation,Miami,2026-11-28T00:06:18.035551+00:00,True
+2024,9507,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9507/intervals.csv,26288,downloaded,Passed minimum validation,Miami,2026-11-28T00:06:21.814870+00:00,True
+2024,9515,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9515/position.csv,308,downloaded,Passed minimum validation,Imola,2026-11-28T00:06:24.123349+00:00,True
+2024,9515,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9515/intervals.csv,23846,downloaded,Passed minimum validation,Imola,2026-11-28T00:06:27.843663+00:00,True
+2024,9523,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9523/position.csv,127,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:06:30.148545+00:00,True
+2024,9523,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9523/intervals.csv,23976,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:06:34.037799+00:00,True
+2024,9531,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9531/position.csv,406,downloaded,Passed minimum validation,Montreal,2026-11-28T00:06:36.351761+00:00,True
+2024,9531,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9531/intervals.csv,22351,downloaded,Passed minimum validation,Montreal,2026-11-28T00:06:40.093242+00:00,True
+2024,9539,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9539/position.csv,744,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:06:42.416907+00:00,True
+2024,9539,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9539/intervals.csv,25994,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:06:46.335002+00:00,True
+2024,9550,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9550/position.csv,591,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:06:48.666621+00:00,True
+2024,9550,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9550/intervals.csv,26405,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:06:53.315155+00:00,True
+2024,9558,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9558/position.csv,252,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:06:55.623203+00:00,True
+2024,9558,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9558/intervals.csv,22499,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:06:59.389790+00:00,True
+2024,9566,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9566/position.csv,552,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:07:01.709430+00:00,True
+2024,9566,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9566/intervals.csv,25607,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:07:05.482681+00:00,True
+2024,9574,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9574/position.csv,539,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:07:07.804655+00:00,True
+2024,9574,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9574/intervals.csv,21488,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:07:11.472366+00:00,True
+2024,9582,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9582/position.csv,540,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:07:13.790776+00:00,True
+2024,9582,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9582/intervals.csv,31069,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:07:17.978512+00:00,True
+2024,9590,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9590/position.csv,482,downloaded,Passed minimum validation,Monza,2026-11-28T00:07:20.297364+00:00,True
+2024,9590,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9590/intervals.csv,20444,downloaded,Passed minimum validation,Monza,2026-11-28T00:07:24.052673+00:00,True
+2024,9598,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9598/position.csv,359,downloaded,Passed minimum validation,Baku,2026-11-28T00:07:26.374784+00:00,True
+2024,9598,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9598/intervals.csv,24447,downloaded,Passed minimum validation,Baku,2026-11-28T00:07:30.177140+00:00,True
+2024,9606,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9606/position.csv,416,downloaded,Passed minimum validation,Singapore,2026-11-28T00:07:32.497339+00:00,True
+2024,9606,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9606/intervals.csv,28056,downloaded,Passed minimum validation,Singapore,2026-11-28T00:07:36.570203+00:00,True
+2024,9617,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9617/position.csv,403,downloaded,Passed minimum validation,Austin,2026-11-28T00:07:38.891591+00:00,True
+2024,9617,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9617/intervals.csv,21041,downloaded,Passed minimum validation,Austin,2026-11-28T00:07:42.535097+00:00,True
+2024,9625,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9625/position.csv,422,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:07:44.853025+00:00,True
+2024,9625,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9625/intervals.csv,23980,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:07:48.692849+00:00,True
+2024,9636,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9636/position.csv,360,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:07:51.012785+00:00,True
+2024,9636,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9636/intervals.csv,21060,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:07:54.685476+00:00,True
+2024,9644,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9644/position.csv,691,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:07:57.013602+00:00,True
+2024,9644,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9644/intervals.csv,18596,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:08:00.750453+00:00,True
+2024,9655,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9655/position.csv,510,downloaded,Passed minimum validation,Lusail,2026-11-28T00:08:03.079559+00:00,True
+2024,9655,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9655/intervals.csv,20242,downloaded,Passed minimum validation,Lusail,2026-11-28T00:08:06.885269+00:00,True
+2024,9662,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9662/position.csv,508,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:08:09.216748+00:00,True
+2024,9662,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9662/intervals.csv,23288,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:08:12.944720+00:00,True
+2025,9693,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9693/position.csv,335,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:08:15.258747+00:00,True
+2025,9693,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9693/intervals.csv,18965,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:08:18.901161+00:00,True
+2025,9998,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9998/position.csv,461,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:08:21.217081+00:00,True
+2025,9998,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9998/intervals.csv,22207,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:08:25.061205+00:00,True
+2025,10006,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10006/position.csv,281,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:08:27.374848+00:00,True
+2025,10006,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10006/intervals.csv,26077,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:08:31.390795+00:00,True
+2025,10014,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10014/position.csv,1179,downloaded,Passed minimum validation,Sakhir,2026-11-28T00:08:33.749757+00:00,True
+2025,10014,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10014/intervals.csv,36876,downloaded,Passed minimum validation,Sakhir,2026-11-28T00:08:38.572084+00:00,True
+2025,10022,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10022/position.csv,322,downloaded,Passed minimum validation,Jeddah,2026-11-28T00:08:40.887049+00:00,True
+2025,10022,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10022/intervals.csv,21995,downloaded,Passed minimum validation,Jeddah,2026-11-28T00:08:44.636733+00:00,True
+2025,10033,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10033/position.csv,291,downloaded,Passed minimum validation,Miami,2026-11-28T00:08:46.951551+00:00,True
+2025,10033,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/10033/intervals.csv,24551,downloaded,Passed minimum validation,Miami,2026-11-28T00:08:50.769621+00:00,True
+2025,9987,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9987/position.csv,498,downloaded,Passed minimum validation,Imola,2026-11-28T00:08:53.079318+00:00,True
+2025,9987,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9987/intervals.csv,23973,downloaded,Passed minimum validation,Imola,2026-11-28T00:08:58.004032+00:00,True
+2025,9979,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9979/position.csv,339,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:09:00.319438+00:00,True
+2025,9979,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9979/intervals.csv,27943,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:09:04.599241+00:00,True
+2025,9971,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9971/position.csv,590,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:09:06.920646+00:00,True
+2025,9971,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9971/intervals.csv,23720,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:09:10.706079+00:00,True
+2025,9963,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9963/position.csv,550,downloaded,Passed minimum validation,Montreal,2026-11-28T00:09:13.037007+00:00,True
+2025,9963,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9963/intervals.csv,24072,downloaded,Passed minimum validation,Montreal,2026-11-28T00:09:16.807889+00:00,True
+2025,9955,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9955/position.csv,519,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:09:19.121247+00:00,True
+2025,9955,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9955/intervals.csv,21944,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:09:22.881075+00:00,True
+2025,9947,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9947/position.csv,538,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:09:25.208039+00:00,True
+2025,9947,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9947/intervals.csv,19943,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:09:29.257964+00:00,True
+2025,9939,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9939/position.csv,275,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:09:31.566419+00:00,True
+2025,9939,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9939/intervals.csv,23307,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:09:35.413545+00:00,True
+2025,9928,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9928/position.csv,482,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:09:37.733359+00:00,True
+2025,9928,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9928/intervals.csv,27144,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:09:41.603648+00:00,True
+2025,9920,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9920/position.csv,483,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:09:43.912195+00:00,True
+2025,9920,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9920/intervals.csv,30867,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:09:47.935000+00:00,True
+2025,9912,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9912/position.csv,421,downloaded,Passed minimum validation,Monza,2026-11-28T00:09:50.260510+00:00,True
+2025,9912,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9912/intervals.csv,20226,downloaded,Passed minimum validation,Monza,2026-11-28T00:09:53.876035+00:00,True
+2025,9904,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9904/position.csv,334,downloaded,Passed minimum validation,Baku,2026-11-28T00:09:56.190146+00:00,True
+2025,9904,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9904/intervals.csv,23768,downloaded,Passed minimum validation,Baku,2026-11-28T00:09:59.933901+00:00,True
+2025,9896,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9896/position.csv,454,downloaded,Passed minimum validation,Singapore,2026-11-28T00:10:02.255192+00:00,True
+2025,9896,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9896/intervals.csv,27882,downloaded,Passed minimum validation,Singapore,2026-11-28T00:10:06.375780+00:00,True
+2025,9888,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9888/position.csv,387,downloaded,Passed minimum validation,Austin,2026-11-28T00:10:08.703720+00:00,True
+2025,9888,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9888/intervals.csv,22187,downloaded,Passed minimum validation,Austin,2026-11-28T00:10:12.434390+00:00,True
+2025,9877,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9877/position.csv,593,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:10:14.877567+00:00,True
+2025,9877,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9877/intervals.csv,26147,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:10:18.790244+00:00,True
+2025,9869,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9869/position.csv,759,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:10:21.124840+00:00,True
+2025,9869,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9869/intervals.csv,24513,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:10:24.963802+00:00,True
+2025,9858,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9858/position.csv,329,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:10:27.273984+00:00,True
+2025,9858,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9858/intervals.csv,17506,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:10:30.818883+00:00,True
+2025,9850,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9850/position.csv,476,downloaded,Passed minimum validation,Lusail,2026-11-28T00:10:33.138976+00:00,True
+2025,9850,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9850/intervals.csv,24118,downloaded,Passed minimum validation,Lusail,2026-11-28T00:10:37.027011+00:00,True
+2025,9839,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9839/position.csv,668,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:10:39.359638+00:00,True
+2025,9839,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2025/9839/intervals.csv,26261,downloaded,Passed minimum validation,Yas Marina Circuit,2026-11-28T00:10:43.285833+00:00,True
+2026,11234,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11234/position.csv,531,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:10:45.607325+00:00,True
+2026,11234,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11234/intervals.csv,22276,downloaded,Passed minimum validation,Melbourne,2026-11-28T00:10:49.534044+00:00,True
+2026,11245,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11245/position.csv,524,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:10:51.868153+00:00,True
+2026,11245,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11245/intervals.csv,20663,downloaded,Passed minimum validation,Shanghai,2026-11-28T00:10:55.457991+00:00,True
+2026,11253,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11253/position.csv,445,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:10:57.776066+00:00,True
+2026,11253,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11253/intervals.csv,28324,downloaded,Passed minimum validation,Suzuka,2026-11-28T00:11:01.648119+00:00,True
+2026,11280,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11280/position.csv,550,downloaded,Passed minimum validation,Miami,2026-11-28T00:11:13.252270+00:00,True
+2026,11280,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11280/intervals.csv,25483,downloaded,Passed minimum validation,Miami,2026-11-28T00:11:17.229551+00:00,True
+2026,11291,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11291/position.csv,470,downloaded,Passed minimum validation,Montreal,2026-11-28T00:11:19.553030+00:00,True
+2026,11291,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11291/intervals.csv,22532,downloaded,Passed minimum validation,Montreal,2026-11-28T00:11:23.297214+00:00,True
+2026,11299,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11299/position.csv,291,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:11:25.601602+00:00,True
+2026,11299,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11299/intervals.csv,29916,downloaded,Passed minimum validation,Monte Carlo,2026-11-28T00:11:29.653133+00:00,True
+2026,11307,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11307/position.csv,613,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:11:31.985292+00:00,True
+2026,11307,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11307/intervals.csv,25022,downloaded,Passed minimum validation,Catalunya,2026-11-28T00:11:35.749061+00:00,True
+2026,11315,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11315/position.csv,499,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:11:38.069762+00:00,True
+2026,11315,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11315/intervals.csv,26312,downloaded,Passed minimum validation,Spielberg,2026-11-28T00:11:42.025699+00:00,True
+2026,11326,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11326/position.csv,467,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:11:44.350842+00:00,True
+2026,11326,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11326/intervals.csv,28253,downloaded,Passed minimum validation,Silverstone,2026-11-28T00:11:48.332947+00:00,True
+2026,11334,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11334/position.csv,443,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:11:50.642601+00:00,True
+2026,11334,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11334/intervals.csv,23116,downloaded,Passed minimum validation,Spa-Francorchamps,2026-11-28T00:11:54.358370+00:00,True
+2026,11342,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11342/position.csv,536,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:11:56.675210+00:00,True
+2026,11342,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11342/intervals.csv,29593,downloaded,Passed minimum validation,Hungaroring,2026-11-28T00:12:00.781490+00:00,True
+2026,11353,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11353/position.csv,608,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:12:03.110579+00:00,True
+2026,11353,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11353/intervals.csv,30616,downloaded,Passed minimum validation,Zandvoort,2026-11-28T00:12:07.296872+00:00,True
+2026,11361,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11361/position.csv,678,downloaded,Passed minimum validation,Monza,2026-11-28T00:12:09.640099+00:00,True
+2026,11361,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11361/intervals.csv,21955,downloaded,Passed minimum validation,Monza,2026-11-28T00:12:13.386178+00:00,True
+2026,11369,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11369/position.csv,254,downloaded,Passed minimum validation,Madring,2026-11-28T00:12:15.686411+00:00,True
+2026,11369,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11369/intervals.csv,26935,downloaded,Passed minimum validation,Madring,2026-11-28T00:12:20.413951+00:00,True
+2026,11377,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11377/position.csv,311,downloaded,Passed minimum validation,Baku,2026-11-28T00:12:22.718625+00:00,True
+2026,11377,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11377/intervals.csv,24933,downloaded,Passed minimum validation,Baku,2026-11-28T00:12:26.740901+00:00,True
+2026,11731,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11731/position.csv,880,downloaded,Passed minimum validation,Kuala Lumpur,2026-11-28T00:12:29.083236+00:00,True
+2026,11731,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11731/intervals.csv,21448,downloaded,Passed minimum validation,Kuala Lumpur,2026-11-28T00:12:32.795208+00:00,True
+2026,11388,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11388/position.csv,396,downloaded,Passed minimum validation,Singapore,2026-11-28T00:12:35.119768+00:00,True
+2026,11388,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11388/intervals.csv,28131,downloaded,Passed minimum validation,Singapore,2026-11-28T00:12:39.065745+00:00,True
+2026,11396,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11396/position.csv,455,downloaded,Passed minimum validation,Austin,2026-11-28T00:12:41.383445+00:00,True
+2026,11396,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11396/intervals.csv,24227,downloaded,Passed minimum validation,Austin,2026-11-28T00:12:45.189777+00:00,True
+2026,11404,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11404/position.csv,557,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:12:47.518763+00:00,True
+2026,11404,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11404/intervals.csv,28176,downloaded,Passed minimum validation,Mexico City,2026-11-28T00:12:51.902013+00:00,True
+2026,11412,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11412/position.csv,576,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:12:54.256849+00:00,True
+2026,11412,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11412/intervals.csv,29368,downloaded,Passed minimum validation,Interlagos,2026-11-28T00:12:58.227097+00:00,True
+2026,11420,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11420/position.csv,708,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:13:00.666532+00:00,True
+2026,11420,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11420/intervals.csv,21166,downloaded,Passed minimum validation,Las Vegas,2026-11-28T00:13:04.402537+00:00,True
+2026,11261,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11261/laps.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/laps?session_key=11261,Sakhir,2026-11-28T00:16:39.897180+00:00,
+2026,11261,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11261/stints.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/stints?session_key=11261,Sakhir,2026-11-28T00:16:42.191905+00:00,
+2026,11261,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11261/weather.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/weather?session_key=11261,Sakhir,2026-11-28T00:16:44.479519+00:00,
+2026,11261,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11261/pit.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/pit?session_key=11261,Sakhir,2026-11-28T00:16:46.767188+00:00,
+2026,11261,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11261/race_control.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/race_control?session_key=11261,Sakhir,2026-11-28T00:16:49.055615+00:00,
+2026,11261,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11261/position.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/position?session_key=11261,Sakhir,2026-11-28T00:16:51.346702+00:00,
+2026,11261,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11261/intervals.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/intervals?session_key=11261,Sakhir,2026-11-28T00:16:53.633353+00:00,
+2026,11269,laps,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11269/laps.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/laps?session_key=11269,Jeddah,2026-11-28T00:16:55.921922+00:00,
+2026,11269,stints,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11269/stints.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/stints?session_key=11269,Jeddah,2026-11-28T00:16:58.205041+00:00,
+2026,11269,weather,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11269/weather.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/weather?session_key=11269,Jeddah,2026-11-28T00:17:00.495310+00:00,
+2026,11269,pit,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11269/pit.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/pit?session_key=11269,Jeddah,2026-11-28T00:17:02.787833+00:00,
+2026,11269,race_control,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11269/race_control.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/race_control?session_key=11269,Jeddah,2026-11-28T00:17:05.076148+00:00,
+2026,11269,position,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11269/position.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/position?session_key=11269,Jeddah,2026-11-28T00:17:07.365045+00:00,
+2026,11269,intervals,/Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2026/11269/intervals.csv,0,failed,404 Client Error: Not Found for url: https://api.openf1.org/v1/intervals?session_key=11269,Jeddah,2026-11-28T00:17:09.654698+00:00,

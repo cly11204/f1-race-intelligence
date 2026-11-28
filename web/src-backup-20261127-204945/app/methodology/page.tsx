@@ -1,0 +1,1 @@
+export default function Page(){return <div className="apex-container py-20"><p className="eyebrow">APEX / 2027</p><h1 className="mt-4 text-5xl font-bold">Behind the Prediction</h1><p className="mt-4 text-muted">Model methodology and evaluation coming in Sprint 4.</p></div>;}

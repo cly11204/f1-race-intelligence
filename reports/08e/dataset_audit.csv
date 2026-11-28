@@ -1,0 +1,3 @@
+dataset,rows,columns,duplicate_rows,missing_target,nonpositive_target,infinite_target,minimum_lap_time,median_lap_time,maximum_lap_time
+Pre-race,39587,42,0,0,0,0,67.924,86.101,1168.144
+Live race,34882,48,0,0,0,0,67.924,86.052,1168.144

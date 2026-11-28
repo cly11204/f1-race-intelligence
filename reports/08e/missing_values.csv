@@ -1,0 +1,11 @@
+,missing_count,missing_pct
+driver_vs_team_pace,429,1.229860673126541
+driver_pace_last_3,309,0.8858437016226134
+driver_pace_last_5,309,0.8858437016226134
+driver_consistency_last_5,309,0.8858437016226134
+driver_pace_momentum,309,0.8858437016226134
+team_pace_last_3,164,0.47015652772203426
+team_pace_last_5,164,0.47015652772203426
+team_consistency_last_5,164,0.47015652772203426
+team_pace_momentum,164,0.47015652772203426
+previous_lap_time_relative,82,0.23507826386101713

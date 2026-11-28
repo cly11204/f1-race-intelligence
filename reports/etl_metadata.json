@@ -1,0 +1,32 @@
+{
+    "project": "F1 Race Intelligence",
+    "version": "2.0",
+    "pipeline": "Multi-season ETL",
+    "seasons": [
+        2024,
+        2025,
+        2026
+    ],
+    "target_prediction_year": 2027,
+    "discovered_races": 71,
+    "attempted_races": 69,
+    "successful_races": 68,
+    "failed_races": 1,
+    "total_lap_observations": 76581,
+    "preliminary_pace_laps": 70369,
+    "unique_circuits": 26,
+    "unique_driver_numbers": 32,
+    "primary_key": [
+        "session_key",
+        "driver_number",
+        "lap_number"
+    ],
+    "weather_merge": {
+        "direction": "backward",
+        "tolerance_minutes": 5
+    },
+    "race_control_filtering_complete": false,
+    "feature_engineering_complete": false,
+    "starting_grid_included": false,
+    "created_at": "2026-11-28T00:26:48.775021+00:00"
+}

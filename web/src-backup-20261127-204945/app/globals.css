@@ -1,0 +1,4 @@
+@import "tailwindcss";
+:root { --background:#0B0D10; --surface:#15181E; --border:#282D36; --foreground:#F5F6F8; --muted:#9CA3AF; --accent:#FF3434; }
+@theme inline { --color-background:var(--background); --color-surface:var(--surface); --color-border:var(--border); --color-foreground:var(--foreground); --color-muted:var(--muted); --color-accent:var(--accent); --font-display:Arial,sans-serif; }
+html {color-scheme:dark;scroll-behavior:smooth} body {background:var(--background);color:var(--foreground);font-family:Arial,sans-serif} * {box-sizing:border-box} :focus-visible {outline:2px solid var(--accent);outline-offset:4px} .apex-container {max-width:1440px;margin:auto;padding:0 24px} .apex-card {background:var(--surface);border:1px solid var(--border);border-radius:12px} .eyebrow {font-family:monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)} @media(min-width:1024px){.apex-container{padding:0 64px}}

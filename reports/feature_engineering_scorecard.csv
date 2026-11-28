@@ -1,0 +1,15 @@
+metric,value
+Historical seasons,3
+Historical races,68
+Unique circuits,26
+Total lap observations,76581
+Normal pace candidates,65320
+Pre-race model observations,39587
+Live-race model observations,34882
+Pre-race model features,35
+Additional live features,6
+Total live-race model features,41
+Training races,23
+Validation races,13
+Test races,6
+Reusable feature functions,12

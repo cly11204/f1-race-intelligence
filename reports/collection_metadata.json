@@ -1,0 +1,29 @@
+{
+    "project": "F1 Race Intelligence",
+    "version": "2.0",
+    "data_source": "OpenF1",
+    "target_seasons": [
+        2024,
+        2025,
+        2026
+    ],
+    "target_forecast_season": 2027,
+    "completed_races_discovered": 71,
+    "races_ready_for_etl": 69,
+    "raw_lap_observations": 77509,
+    "core_endpoints": [
+        "laps",
+        "stints",
+        "weather",
+        "pit",
+        "drivers",
+        "race_control"
+    ],
+    "extended_endpoints": [
+        "position",
+        "intervals"
+    ],
+    "collection_completion_rate": 0.9753521126760564,
+    "storage_mb": 117.07,
+    "last_updated": "2026-11-28T00:18:14.814647+00:00"
+}

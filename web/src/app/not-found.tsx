@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <section className="apex-container py-24"><p className="eyebrow text-accent">404 / Off track</p><h1 className="mt-4 text-5xl font-bold">Wrong turn.</h1><p className="mt-4 text-muted">This page does not exist.</p><Link href="/" className="mt-8 inline-block rounded-md bg-accent px-5 py-3 text-white">Back to overview</Link></section>}

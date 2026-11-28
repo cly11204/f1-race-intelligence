@@ -1,0 +1,30 @@
+{
+    "project": "APEX",
+    "forecast_year": 2027,
+    "model": "Random Forest",
+    "forecast_status": "provisional",
+    "historical_seasons": [
+        2024,
+        2025,
+        2026
+    ],
+    "historical_races": 69,
+    "training_observations": 802,
+    "feature_count": 15,
+    "forecast_races": 21,
+    "forecast_drivers": 22,
+    "forecast_observations": 462,
+    "calendar_status": "2026-based placeholder",
+    "lineup_status": "2026-based placeholder",
+    "points_system": "Grand Prix only",
+    "limitations": [
+        "Incomplete 2026 season coverage",
+        "Provisional 2027 calendar and lineup",
+        "No qualifying results",
+        "No explicit retirement simulation",
+        "No calibrated win probabilities",
+        "Deterministic finishing-order predictions",
+        "No sprint points",
+        "Simplified championship tie-breaking"
+    ]
+}

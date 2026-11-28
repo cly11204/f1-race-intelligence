@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ============ APEX DESIGN TOKENS ============ */
+@theme {
+  --color-carbon: #050505;
+  --color-graphite: #14171c;
+  --color-panel: #0b0d10;
+  --color-red: #e10600;
+  --color-red-deep: #7a0400;
+  --color-ivory: #f2efe8;
+  --color-white: #ffffff;
+  --color-steel: #8a9099;
+  --color-line: #292d33;
+  --color-amber: #ffb000;
+  --color-green: #19d27c;
+
+  --font-display: var(--font-barlow), "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-plex), "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-apex: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-carbon);
+}
+
+body {
+  background: var(--color-carbon);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+}
+
+/* ============ TYPE PRIMITIVES ============ */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ SHAPES ============ */
+/* Diagonal cut on the top-right & bottom-left corners — motorsport plate */
+@utility cut {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+@utility cut-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+@utility skew-btn {
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+/* ============ TEXTURES ============ */
+@utility tech-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+@utility carbon {
+  background-color: #0a0a0b;
+  background-image:
+    linear-gradient(45deg, rgb(255 255 255 / 0.025) 25%, transparent 25%, transparent 75%, rgb(255 255 255 / 0.025) 75%),
+    linear-gradient(45deg, rgb(255 255 255 / 0.025) 25%, transparent 25%, transparent 75%, rgb(255 255 255 / 0.025) 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+@utility hatch {
+  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 7px);
+}
+@utility red-glow {
+  background: radial-gradient(60% 50% at 70% 45%, rgb(225 6 0 / 0.28), transparent 70%);
+}
+
+/* Panels for command-center layouts */
+@utility panel {
+  background: linear-gradient(180deg, rgb(20 23 28 / 0.9), rgb(11 13 16 / 0.92));
+  border: 1px solid var(--color-line);
+}
+
+/* Hide scrollbars on horizontal rails, keep them usable */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes scan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+@keyframes scanY {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+@keyframes flow {
+  to { stroke-dashoffset: -40; }
+}

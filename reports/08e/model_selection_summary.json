@@ -1,0 +1,26 @@
+{
+    "notebook": "08E",
+    "status": "completed",
+    "forecast_year": 2027,
+    "total_observations": 39587,
+    "clean_observations": 39263,
+    "feature_count": 35,
+    "training_years": [
+        2025
+    ],
+    "validation_years": [
+        2026
+    ],
+    "test_years": [
+        2026
+    ],
+    "random_forest_test_mae": 1.8833715352644638,
+    "baseline_test_mae": 1.749356841822095,
+    "mae_improvement_pct": -7.660797970914938,
+    "preferred_historical_benchmark": "circuit_reference_pace",
+    "experimental_model": "A_clean_absolute",
+    "deployment_ready": false,
+    "full_history_refit_pending": true,
+    "next_notebook": "09_race_outcome_dataset",
+    "decision": "Retain Random Forest for experimental strategy simulation. Preserve the circuit reference baseline as the primary historical benchmark. Defer further optimization until end-to-end integration."
+}

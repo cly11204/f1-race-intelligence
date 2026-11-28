@@ -1,0 +1,23 @@
+driver_id,full_name,constructor_id,team_name,year,status
+franco_colapinto,Franco COLAPINTO,alpine,Alpine,2027,provisional
+pierre_gasly,Pierre GASLY,alpine,Alpine,2027,provisional
+fernando_alonso,Fernando ALONSO,aston_martin,Aston Martin,2027,provisional
+lance_stroll,Lance STROLL,aston_martin,Aston Martin,2027,provisional
+sergio_perez,Sergio PEREZ,cadillac,Cadillac,2027,provisional
+valtteri_bottas,Valtteri BOTTAS,cadillac,Cadillac,2027,provisional
+charles_leclerc,Charles LECLERC,ferrari,Ferrari,2027,provisional
+lewis_hamilton,Lewis HAMILTON,ferrari,Ferrari,2027,provisional
+oliver_bearman,Oliver BEARMAN,haas,Haas F1 Team,2027,provisional
+rafael_camara,Rafael CAMARA,haas,Haas F1 Team,2027,provisional
+lando_norris,Lando NORRIS,mclaren,McLaren,2027,provisional
+oscar_piastri,Oscar PIASTRI,mclaren,McLaren,2027,provisional
+george_russell,George RUSSELL,mercedes,Mercedes,2027,provisional
+kimi_antonelli,Kimi ANTONELLI,mercedes,Mercedes,2027,provisional
+arvid_lindblad,Arvid LINDBLAD,racing_bulls,Racing Bulls,2027,provisional
+liam_lawson,Liam LAWSON,racing_bulls,Racing Bulls,2027,provisional
+isack_hadjar,Isack HADJAR,red_bull_racing,Red Bull Racing,2027,provisional
+max_verstappen,Max VERSTAPPEN,red_bull_racing,Red Bull Racing,2027,provisional
+gabriel_bortoleto,Gabriel BORTOLETO,sauber_audi,Audi,2027,provisional
+nico_hulkenberg,Nico HULKENBERG,sauber_audi,Audi,2027,provisional
+alexander_albon,Alexander ALBON,williams,Williams,2027,provisional
+carlos_sainz,Carlos SAINZ,williams,Williams,2027,provisional

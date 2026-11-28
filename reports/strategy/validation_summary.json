@@ -1,0 +1,15 @@
+{
+  "status": "retrospective_pace_validation_only",
+  "models": {
+    "A": "A_clean_absolute",
+    "B": "B_original_features"
+  },
+  "test_rows": 9732,
+  "segments": 566,
+  "limitations": [
+    "Previously inspected test races",
+    "Incomplete lap sequences",
+    "No measured pit loss",
+    "No causal strategy outcome validation"
+  ]
+}

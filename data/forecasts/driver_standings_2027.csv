@@ -1,0 +1,23 @@
+driver_id,full_name,team_name,projected_points,projected_wins,projected_podiums,avg_finish,rank
+max_verstappen,Max VERSTAPPEN,Red Bull Racing,510,20,20,1.1904761904761905,1
+george_russell,George RUSSELL,Mercedes,363,0,21,2.238095238095238,2
+kimi_antonelli,Kimi ANTONELLI,Mercedes,285,1,12,3.6666666666666665,3
+charles_leclerc,Charles LECLERC,Ferrari,232,0,4,4.571428571428571,4
+lewis_hamilton,Lewis HAMILTON,Ferrari,207,0,2,5.142857142857143,5
+isack_hadjar,Isack HADJAR,Red Bull Racing,189,0,4,5.666666666666667,6
+lando_norris,Lando NORRIS,McLaren,186,0,0,5.571428571428571,7
+oscar_piastri,Oscar PIASTRI,McLaren,86,0,0,7.9523809523809526,8
+alexander_albon,Alexander ALBON,Williams,42,0,0,9.0,9
+valtteri_bottas,Valtteri BOTTAS,Cadillac,10,0,0,10.857142857142858,10
+lance_stroll,Lance STROLL,Aston Martin,6,0,0,11.19047619047619,11
+fernando_alonso,Fernando ALONSO,Aston Martin,4,0,0,11.428571428571429,12
+carlos_sainz,Carlos SAINZ,Williams,1,0,0,14.761904761904763,13
+sergio_perez,Sergio PEREZ,Cadillac,0,0,0,12.857142857142858,14
+nico_hulkenberg,Nico HULKENBERG,Audi,0,0,0,14.952380952380953,15
+pierre_gasly,Pierre GASLY,Alpine,0,0,0,15.476190476190476,16
+gabriel_bortoleto,Gabriel BORTOLETO,Audi,0,0,0,17.047619047619047,17
+oliver_bearman,Oliver BEARMAN,Haas F1 Team,0,0,0,18.19047619047619,18
+rafael_camara,Rafael CAMARA,Haas F1 Team,0,0,0,18.428571428571427,19
+franco_colapinto,Franco COLAPINTO,Alpine,0,0,0,19.80952380952381,20
+arvid_lindblad,Arvid LINDBLAD,Racing Bulls,0,0,0,21.0,21
+liam_lawson,Liam LAWSON,Racing Bulls,0,0,0,22.0,22

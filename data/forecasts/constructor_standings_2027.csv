@@ -1,0 +1,12 @@
+constructor_id,team_name,projected_points,projected_wins,projected_podiums,avg_finish,rank
+red_bull_racing,Red Bull Racing,699,20,24,3.4285714285714284,1
+mercedes,Mercedes,648,1,33,2.9523809523809526,2
+ferrari,Ferrari,439,0,6,4.857142857142857,3
+mclaren,McLaren,272,0,0,6.761904761904762,4
+williams,Williams,43,0,0,11.880952380952381,5
+aston_martin,Aston Martin,10,0,0,11.30952380952381,6
+cadillac,Cadillac,10,0,0,11.857142857142858,7
+sauber_audi,Audi,0,0,0,16.0,8
+alpine,Alpine,0,0,0,17.642857142857142,9
+haas,Haas F1 Team,0,0,0,18.30952380952381,10
+racing_bulls,Racing Bulls,0,0,0,21.5,11

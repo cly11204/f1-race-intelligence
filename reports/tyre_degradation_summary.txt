@@ -1,0 +1,47 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           lap_duration   R-squared:                       0.871
+Model:                            OLS   Adj. R-squared:                  0.868
+Method:                 Least Squares   F-statistic:                     292.9
+Date:                Fri, 27 Nov 2026   Prob (F-statistic):               0.00
+Time:                        00:06:37   Log-Likelihood:                -642.55
+No. Observations:                1024   AIC:                             1333.
+Df Residuals:                    1000   BIC:                             1451.
+Df Model:                          23                                         
+Covariance Type:            nonrobust                                         
+================================================================================================
+                                   coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------------------------
+Intercept                       96.4674      0.078   1244.245      0.000      96.315      96.620
+C(compound)[T.SOFT]             -0.0416      0.068     -0.615      0.538      -0.174       0.091
+C(driver_number)[T.10]           2.0224      0.093     21.735      0.000       1.840       2.205
+C(driver_number)[T.11]           0.3743      0.090      4.155      0.000       0.198       0.551
+C(driver_number)[T.14]           1.2962      0.091     14.174      0.000       1.117       1.476
+C(driver_number)[T.16]           0.7604      0.092      8.241      0.000       0.579       0.941
+C(driver_number)[T.18]           1.4645      0.093     15.711      0.000       1.282       1.647
+C(driver_number)[T.2]            2.2669      0.093     24.282      0.000       2.084       2.450
+C(driver_number)[T.20]           1.9094      0.093     20.512      0.000       1.727       2.092
+C(driver_number)[T.22]           1.9729      0.092     21.330      0.000       1.791       2.154
+C(driver_number)[T.23]           2.0290      0.092     21.985      0.000       1.848       2.210
+C(driver_number)[T.24]           1.7691      0.094     18.914      0.000       1.586       1.953
+C(driver_number)[T.27]           1.3483      0.092     14.608      0.000       1.167       1.529
+C(driver_number)[T.3]            1.7591      0.090     19.451      0.000       1.582       1.937
+C(driver_number)[T.31]           2.2205      0.093     23.800      0.000       2.037       2.404
+C(driver_number)[T.4]            0.8657      0.092      9.427      0.000       0.685       1.046
+C(driver_number)[T.44]           0.8937      0.092      9.709      0.000       0.713       1.074
+C(driver_number)[T.55]           0.5156      0.092      5.628      0.000       0.336       0.695
+C(driver_number)[T.63]           0.8489      0.092      9.198      0.000       0.668       1.030
+C(driver_number)[T.77]           2.1527      0.093     23.165      0.000       1.970       2.335
+C(driver_number)[T.81]           0.9400      0.092     10.213      0.000       0.759       1.121
+tyre_age                         0.1105      0.003     36.354      0.000       0.105       0.116
+tyre_age:C(compound)[T.SOFT]     0.0194      0.007      2.805      0.005       0.006       0.033
+race_progress                   -4.0504      0.062    -65.070      0.000      -4.173      -3.928
+==============================================================================
+Omnibus:                      555.978   Durbin-Watson:                   1.473
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):             6985.668
+Skew:                           2.211   Prob(JB):                         0.00
+Kurtosis:                      15.007   Cond. No.                         251.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

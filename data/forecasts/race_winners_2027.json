@@ -1,0 +1,149 @@
+[
+  {
+    "round":1,
+    "circuit_short_name":"Melbourne",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":4.0059449327
+  },
+  {
+    "round":2,
+    "circuit_short_name":"Shanghai",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.8173201608
+  },
+  {
+    "round":3,
+    "circuit_short_name":"Suzuka",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.7943166526
+  },
+  {
+    "round":4,
+    "circuit_short_name":"Miami",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.9230859775
+  },
+  {
+    "round":5,
+    "circuit_short_name":"Montreal",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.9414960899
+  },
+  {
+    "round":6,
+    "circuit_short_name":"Monte Carlo",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.5202470059
+  },
+  {
+    "round":7,
+    "circuit_short_name":"Catalunya",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.5142470059
+  },
+  {
+    "round":8,
+    "circuit_short_name":"Spielberg",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.6036573997
+  },
+  {
+    "round":9,
+    "circuit_short_name":"Silverstone",
+    "full_name":"Kimi ANTONELLI",
+    "team_name":"Mercedes",
+    "predicted_score":4.0263378963
+  },
+  {
+    "round":10,
+    "circuit_short_name":"Spa-Francorchamps",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.8044506802
+  },
+  {
+    "round":11,
+    "circuit_short_name":"Hungaroring",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.5604899898
+  },
+  {
+    "round":12,
+    "circuit_short_name":"Zandvoort",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.8507473784
+  },
+  {
+    "round":13,
+    "circuit_short_name":"Monza",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.6096573997
+  },
+  {
+    "round":14,
+    "circuit_short_name":"Madring",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.918189062
+  },
+  {
+    "round":15,
+    "circuit_short_name":"Baku",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.812963639
+  },
+  {
+    "round":16,
+    "circuit_short_name":"Kuala Lumpur",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":4.0076811781
+  },
+  {
+    "round":17,
+    "circuit_short_name":"Singapore",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.7727320709
+  },
+  {
+    "round":18,
+    "circuit_short_name":"Austin",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.9414960899
+  },
+  {
+    "round":19,
+    "circuit_short_name":"Mexico City",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.6469205856
+  },
+  {
+    "round":20,
+    "circuit_short_name":"Interlagos",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.7438181111
+  },
+  {
+    "round":21,
+    "circuit_short_name":"Las Vegas",
+    "full_name":"Max VERSTAPPEN",
+    "team_name":"Red Bull Racing",
+    "predicted_score":3.5530538161
+  }
+]

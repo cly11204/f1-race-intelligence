@@ -1,0 +1,1503 @@
+============================================================
+APEX PROJECT AUDIT
+============================================================
+
+--- PYTHON FILES ---
+apex_app.py
+apex_cinematic.py
+apex_multicircuit.py
+apex_race_control.py
+app.py
+race_simulator.py
+strategy_engine.py
+
+--- EXISTING BACKEND CODE ---
+
+--- race_simulator.py ---
+from pathlib import Path
+import joblib
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent
+
+def load_inputs():
+    path = ROOT / 'models' / '08e'
+    return joblib.load(path / 'model_A.joblib'), pd.read_csv(path / 'scenario_training_rows.csv')
+
+def build_surface(bundle, data, circuit, driver, race_laps, pit_loss=22.0):
+    context = data[data.circuit_short_name == circuit]
+    driver_rows = context[context.driver_number == driver].sort_values('race_lap')
+    if driver_rows.empty or bundle['mode'] != 'absolute':
+        raise ValueError('Missing driver context or unsupported prediction mode')
+    row = driver_rows.iloc[0]
+    support = context.groupby(['compound','tyre_age']).size()
+    records = []
+    for c in sorted(context.compound.unique()):
+        if c not in ('SOFT','MEDIUM','HARD'): continue
+        for start in range(1, race_laps+1):
+            for lap in range(start, race_laps+1):
+                age = lap-start+1
+                r = row.to_dict()
+                r.update(compound=c, race_lap=lap, race_lap_squared=lap**2, tyre_age=age, tyre_age_squared=age**2, laps_in_stint=age, era_tyre_age=row.is_new_regulation_era*age, era_race_lap=row.is_new_regulation_era*lap, temperature_tyre_interaction=row.track_temperature*age, start=start, supported=bool(support.get((c,age),0)>=3))
+                for tire in ('soft','medium'):
+                    r[tire+'_age'] = age if c==tire.upper() else 0
+                    r[tire+'_age_squared'] = r[tire+'_age']**2
+                records.append(r)
+    frame = pd.DataFrame(records)
+    frame['pace'] = bundle['model'].predict(frame[bundle['features']])
+    frame['supported'] &= np.isfinite(frame.pace) & (frame.pace>0)
+    return frame[['start','race_lap','compound','tyre_age','pace','supported']], dict(circuit=circuit,race_laps=race_laps,pit_loss=pit_loss)
+
+
+--- strategy_engine.py ---
+import json, numpy as np, pandas as pd
+import itertools
+
+def recommend(surface, scenario, completed=0, compound=None, age=0, used=(), max_stops=2, min_stint=3, pace_adjustment=0.0):
+    """Rank remaining green-flag time; completed laps are sunk costs."""
+    N=int(scenario['race_laps']); loss=float(scenario['pit_loss'])
+    if not 0<=completed<N: raise ValueError('Invalid completed laps')
+    if completed and (compound not in ('SOFT','MEDIUM','HARD') or not 1<=age<=completed): raise ValueError('Supply current compound and age')
+    if max_stops not in (0,1,2): raise ValueError('max_stops must be 0, 1 or 2')
+    cost={}
+    for (start,c),g in surface.groupby(['start','compound']):
+        g=g.sort_values('race_lap'); valid=g.supported.astype(str).str.lower().isin(['true','1']); vals=g.pace.to_numpy(); laps=g.race_lap.to_numpy()
+        for i in range(len(g)):
+            if laps[i]<completed+1: continue
+            total=0
+            for j in range(i,len(g)):
+                if not valid.iloc[j] or not np.isfinite(vals[j]) or laps[j]!=laps[i]+j-i: break
+                total+=vals[j]; cost[(int(start),int(laps[i]),int(laps[j]),c)]=total
+    results=[]; compounds=('SOFT','MEDIUM','HARD')
+    for immediate in ([False,True] if completed else [False]):
+        for k in range(max_stops-int(immediate)+1):
+            for pits in itertools.combinations(range(completed+1,N),k):
+                bounds=(completed,)+pits+(N,)
+                for cs in itertools.product(compounds,repeat=k+1):
+                    if completed and not immediate and cs[0]!=compound: continue
+                    if len(set(used)|set(cs))<2: continue
+                    values=[]
+                    for i,(a,b,c) in enumerate(zip(bounds[:-1],bounds[1:],cs)):
+                        continuing=completed and i==0 and not immediate
+                        if not continuing and b-a<min_stint: break
+                        start=completed-age+1 if continuing else a+1
+                        v=cost.get((start,a+1,b,c),np.inf)
+                        if not np.isfinite(v): break
+                        values.append(v)
+                    if len(values)!=len(cs): continue
+                    stops=k+int(immediate)
+                    total=sum(values)+stops*loss+pace_adjustment*(N-completed)
+                    results.append({'pits':json.dumps(([completed] if immediate else [])+list(pits)),'compounds':json.dumps(cs),'stops':stops,'remaining_seconds':total})
+    return pd.DataFrame(results,columns=['pits','compounds','stops','remaining_seconds']).sort_values('remaining_seconds').reset_index(drop=True)
+
+
+--- MODEL METADATA ---
+
+--- models/08e/metadata.json ---
+{
+  "winners": {
+    "A": "A_clean_absolute",
+    "B": "B_original_features"
+  },
+  "target_mode": "fraction",
+  "experimental": true,
+  "limitations": [
+    "retrospective test",
+    "unverified race control and historical features",
+    "observed weather",
+    "identity reconciliation pending"
+  ]
+}
+
+--- models/feature_metadata.json ---
+{
+    "project": "F1 Race Intelligence",
+    "version": "2.0",
+    "target_forecast_year": 2027,
+    "historical_seasons": [
+        2024,
+        2025,
+        2026
+    ],
+    "target": "relative_lap_time",
+    "alternative_target": "lap_duration",
+    "pre_race_features": [
+        "circuit_reference_pace",
+        "prior_circuit_races",
+        "tyre_age",
+        "tyre_age_squared",
+        "laps_in_stint",
+        "soft_age",
+        "medium_age",
+        "soft_age_squared",
+        "medium_age_squared",
+        "race_lap",
+        "race_lap_squared",
+        "is_new_regulation_era",
+        "era_tyre_age",
+        "era_race_lap",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall",
+        "temperature_difference",
+        "temperature_tyre_interaction",
+        "driver_pace_last_3",
+        "driver_pace_last_5",
+        "driver_consistency_last_5",
+        "driver_prior_races",
+        "driver_pace_momentum",
+        "team_pace_last_3",
+        "team_pace_last_5",
+        "team_consistency_last_5",
+        "team_prior_races",
+        "team_pace_momentum",
+        "driver_vs_team_pace",
+        "circuit_short_name",
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "pre_race_numeric_features": [
+        "circuit_reference_pace",
+        "prior_circuit_races",
+        "tyre_age",
+        "tyre_age_squared",
+        "laps_in_stint",
+        "soft_age",
+        "medium_age",
+        "soft_age_squared",
+        "medium_age_squared",
+        "race_lap",
+        "race_lap_squared",
+        "is_new_regulation_era",
+        "era_tyre_age",
+        "era_race_lap",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall",
+        "temperature_difference",
+        "temperature_tyre_interaction",
+        "driver_pace_last_3",
+        "driver_pace_last_5",
+        "driver_consistency_last_5",
+        "driver_prior_races",
+        "driver_pace_momentum",
+        "team_pace_last_3",
+        "team_pace_last_5",
+        "team_consistency_last_5",
+        "team_prior_races",
+        "team_pace_momentum",
+        "driver_vs_team_pace"
+    ],
+    "live_features": [
+        "previous_lap_time_relative",
+        "rolling_pace_3_relative",
+        "rolling_pace_5_relative",
+        "rolling_pace_10_relative",
+        "rolling_std_5_relative",
+        "live_pace_momentum_relative"
+    ],
+    "live_race_features": [
+        "circuit_reference_pace",
+        "prior_circuit_races",
+        "tyre_age",
+        "tyre_age_squared",
+        "laps_in_stint",
+        "soft_age",
+        "medium_age",
+        "soft_age_squared",
+        "medium_age_squared",
+        "race_lap",
+        "race_lap_squared",
+        "is_new_regulation_era",
+        "era_tyre_age",
+        "era_race_lap",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall",
+        "temperature_difference",
+        "temperature_tyre_interaction",
+        "driver_pace_last_3",
+        "driver_pace_last_5",
+        "driver_consistency_last_5",
+        "driver_prior_races",
+        "driver_pace_momentum",
+        "team_pace_last_3",
+        "team_pace_last_5",
+        "team_consistency_last_5",
+        "team_prior_races",
+        "team_pace_momentum",
+        "driver_vs_team_pace",
+        "previous_lap_time_relative",
+        "rolling_pace_3_relative",
+        "rolling_pace_5_relative",
+        "rolling_pace_10_relative",
+        "rolling_std_5_relative",
+        "live_pace_momentum_relative",
+        "circuit_short_name",
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "live_race_numeric_features": [
+        "circuit_reference_pace",
+        "prior_circuit_races",
+        "tyre_age",
+        "tyre_age_squared",
+        "laps_in_stint",
+        "soft_age",
+        "medium_age",
+        "soft_age_squared",
+        "medium_age_squared",
+        "race_lap",
+        "race_lap_squared",
+        "is_new_regulation_era",
+        "era_tyre_age",
+        "era_race_lap",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall",
+        "temperature_difference",
+        "temperature_tyre_interaction",
+        "driver_pace_last_3",
+        "driver_pace_last_5",
+        "driver_consistency_last_5",
+        "driver_prior_races",
+        "driver_pace_momentum",
+        "team_pace_last_3",
+        "team_pace_last_5",
+        "team_consistency_last_5",
+        "team_prior_races",
+        "team_pace_momentum",
+        "driver_vs_team_pace",
+        "previous_lap_time_relative",
+        "rolling_pace_3_relative",
+        "rolling_pace_5_relative",
+        "rolling_pace_10_relative",
+        "rolling_std_5_relative",
+        "live_pace_momentum_relative"
+    ],
+    "categorical_features": [
+        "circuit_short_name",
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "feature_groups": {
+        "circuit": [
+            "circuit_reference_pace",
+            "prior_circuit_races"
+        ],
+        "tire": [
+            "tyre_age",
+            "tyre_age_squared",
+            "laps_in_stint",
+            "soft_age",
+            "medium_age",
+            "soft_age_squared",
+            "medium_age_squared"
+        ],
+        "race": [
+            "race_lap",
+            "race_lap_squared",
+            "is_new_regulation_era",
+            "era_tyre_age",
+            "era_race_lap"
+        ],
+        "weather": [
+            "track_temperature",
+            "air_temperature",
+            "humidity",
+            "rainfall",
+            "temperature_difference",
+            "temperature_tyre_interaction"
+        ],
+        "historical": [
+            "driver_pace_last_3",
+            "driver_pace_last_5",
+            "driver_consistency_last_5",
+            "driver_prior_races",
+            "driver_pace_momentum",
+            "team_pace_last_3",
+            "team_pace_last_5",
+            "team_consistency_last_5",
+            "team_prior_races",
+            "team_pace_momentum",
+            "driver_vs_team_pace"
+        ],
+        "categorical": [
+            "circuit_short_name",
+            "compound",
+            "driver_number",
+            "team_name"
+        ],
+        "live": [
+            "previous_lap_time_relative",
+            "rolling_pace_3_relative",
+            "rolling_pace_5_relative",
+            "rolling_pace_10_relative",
+            "rolling_std_5_relative",
+            "live_pace_momentum_relative"
+        ]
+    },
+    "total_observations": 76581,
+    "pre_race_observations": 39587,
+    "live_race_observations": 34882,
+    "training_sessions": [
+        9839,
+        9850,
+        9858,
+        9869,
+        9877,
+        9888,
+        9896,
+        9904,
+        9912,
+        9920,
+        9928,
+        9939,
+        9947,
+        9955,
+        9963,
+        9971,
+        9979,
+        9987,
+        9998,
+        10006,
+        10014,
+        10022,
+        10033
+    ],
+    "validation_sessions": [
+        11234,
+        11245,
+        11253,
+        11280,
+        11291,
+        11299,
+        11307,
+        11315,
+        11326,
+        11334,
+        11342,
+        11353,
+        11361
+    ],
+    "test_sessions": [
+        11377,
+        11388,
+        11396,
+        11404,
+        11412,
+        11420
+    ],
+    "supported_training_compounds": [
+        "SOFT",
+        "MEDIUM",
+        "HARD"
+    ],
+    "historical_circuit_window": 3,
+    "historical_driver_windows": [
+        3,
+        5
+    ],
+    "historical_team_windows": [
+        3,
+        5
+    ],
+    "live_pace_windows": [
+        3,
+        5,
+        10
+    ],
+    "race_control_filter_validated": false,
+    "driver_identity_reconciled": false,
+    "team_identity_reconciled": false,
+    "weather_training_source": "Observed weather",
+    "weather_forecast_required": true,
+    "validation_strategy": "Chronological race-level split",
+    "random_seed": 42,
+    "created_at": "2026-11-28T00:48:22.408987+00:00"
+}
+
+--- models/lap_time_model_metadata.json ---
+{
+    "model_name": "Ridge Regression",
+    "training_race": "2024 Bahrain Grand Prix",
+    "target": "lap_duration",
+    "features": [
+        "tyre_age",
+        "tyre_age_squared",
+        "race_progress",
+        "previous_lap_time",
+        "rolling_avg_3",
+        "rolling_avg_5",
+        "rolling_std_5",
+        "previous_lap_delta",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall",
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "numeric_features": [
+        "tyre_age",
+        "tyre_age_squared",
+        "race_progress",
+        "previous_lap_time",
+        "rolling_avg_3",
+        "rolling_avg_5",
+        "rolling_std_5",
+        "previous_lap_delta",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall"
+    ],
+    "categorical_features": [
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "training_observations": 795,
+    "test_observations": 229,
+    "test_metrics": {
+        "model": "Ridge Regression",
+        "mae": 0.38614991060799236,
+        "rmse": 0.5636064190562873,
+        "r_squared": 0.6432232531865149
+    },
+    "sklearn_version": "1.9.1",
+    "prediction_scope": "Preliminary normal-pace laps"
+}
+
+--- models/multi_season_model_metadata.json ---
+{
+    "project": "F1 Race Intelligence",
+    "version": "2.0",
+    "target_forecast_year": 2027,
+    "prediction_target": "relative_lap_time",
+    "prediction_unit": "Relative lap time",
+    "evaluation_unit": "Seconds",
+    "selection_metric": "Validation RMSE",
+    "random_seed": 42,
+    "sklearn_version": "1.9.1",
+    "pandas_version": "2.3.3",
+    "numpy_version": "2.4.6",
+    "feature_metadata_file": "feature_metadata.json",
+    "training_sessions": [
+        9839,
+        9850,
+        9858,
+        9869,
+        9877,
+        9888,
+        9896,
+        9904,
+        9912,
+        9920,
+        9928,
+        9939,
+        9947,
+        9955,
+        9963,
+        9971,
+        9979,
+        9987,
+        9998,
+        10006,
+        10014,
+        10022,
+        10033
+    ],
+    "validation_sessions": [
+        11234,
+        11245,
+        11253,
+        11280,
+        11291,
+        11299,
+        11307,
+        11315,
+        11326,
+        11334,
+        11342,
+        11353,
+        11361
+    ],
+    "test_sessions": [
+        11377,
+        11388,
+        11396,
+        11404,
+        11412,
+        11420
+    ],
+    "models": {
+        "pre_race": {
+            "algorithm": "Random Forest",
+            "tuned_parameter_overrides": {
+                "max_depth": 6,
+                "min_samples_leaf": 5
+            },
+            "features": [
+                "circuit_reference_pace",
+                "prior_circuit_races",
+                "tyre_age",
+                "tyre_age_squared",
+                "laps_in_stint",
+                "soft_age",
+                "medium_age",
+                "soft_age_squared",
+                "medium_age_squared",
+                "race_lap",
+                "race_lap_squared",
+                "is_new_regulation_era",
+                "era_tyre_age",
+                "era_race_lap",
+                "track_temperature",
+                "air_temperature",
+                "humidity",
+                "rainfall",
+                "temperature_difference",
+                "temperature_tyre_interaction",
+                "driver_pace_last_3",
+                "driver_pace_last_5",
+                "driver_consistency_last_5",
+                "driver_prior_races",
+                "driver_pace_momentum",
+                "team_pace_last_3",
+                "team_pace_last_5",
+                "team_consistency_last_5",
+                "team_prior_races",
+                "team_pace_momentum",
+                "driver_vs_team_pace",
+                "circuit_short_name",
+                "compound",
+                "driver_number",
+                "team_name"
+            ],
+            "numeric_features": [
+                "circuit_reference_pace",
+                "prior_circuit_races",
+                "tyre_age",
+                "tyre_age_squared",
+                "laps_in_stint",
+                "soft_age",
+                "medium_age",
+                "soft_age_squared",
+                "medium_age_squared",
+                "race_lap",
+                "race_lap_squared",
+                "is_new_regulation_era",
+                "era_tyre_age",
+                "era_race_lap",
+                "track_temperature",
+                "air_temperature",
+                "humidity",
+                "rainfall",
+                "temperature_difference",
+                "temperature_tyre_interaction",
+                "driver_pace_last_3",
+                "driver_pace_last_5",
+                "driver_consistency_last_5",
+                "driver_prior_races",
+                "driver_pace_momentum",
+                "team_pace_last_3",
+                "team_pace_last_5",
+                "team_consistency_last_5",
+                "team_prior_races",
+                "team_pace_momentum",
+                "driver_vs_team_pace"
+            ],
+            "categorical_features": [
+                "circuit_short_name",
+                "compound",
+                "driver_number",
+                "team_name"
+            ],
+            "evaluation_model_file": "pre_race_evaluation_model.joblib",
+            "forecast_model_file": "pre_race_forecast_model.joblib",
+            "validation_rmse": 12.622364325177665,
+            "test_metrics": {
+                "architecture": "pre_race",
+                "model": "Random Forest",
+                "observations": 5595,
+                "mae": 2.5644555982989017,
+                "rmse": 5.197495431456917,
+                "r_squared": 0.7922493872144318,
+                "relative_r_squared": -0.8225893097021777,
+                "bias": -0.06266614208598803,
+                "median_absolute_error": 1.7714866784049974
+            }
+        },
+        "live_race": {
+            "algorithm": "Random Forest",
+            "tuned_parameter_overrides": {},
+            "features": [
+                "circuit_reference_pace",
+                "prior_circuit_races",
+                "tyre_age",
+                "tyre_age_squared",
+                "laps_in_stint",
+                "soft_age",
+                "medium_age",
+                "soft_age_squared",
+                "medium_age_squared",
+                "race_lap",
+                "race_lap_squared",
+                "is_new_regulation_era",
+                "era_tyre_age",
+                "era_race_lap",
+                "track_temperature",
+                "air_temperature",
+                "humidity",
+                "rainfall",
+                "temperature_difference",
+                "temperature_tyre_interaction",
+                "driver_pace_last_3",
+                "driver_pace_last_5",
+                "driver_consistency_last_5",
+                "driver_prior_races",
+                "driver_pace_momentum",
+                "team_pace_last_3",
+                "team_pace_last_5",
+                "team_consistency_last_5",
+                "team_prior_races",
+                "team_pace_momentum",
+                "driver_vs_team_pace",
+                "previous_lap_time_relative",
+                "rolling_pace_3_relative",
+                "rolling_pace_5_relative",
+                "rolling_pace_10_relative",
+                "rolling_std_5_relative",
+                "live_pace_momentum_relative",
+                "circuit_short_name",
+                "compound",
+                "driver_number",
+                "team_name"
+            ],
+            "numeric_features": [
+                "circuit_reference_pace",
+                "prior_circuit_races",
+                "tyre_age",
+                "tyre_age_squared",
+                "laps_in_stint",
+                "soft_age",
+                "medium_age",
+                "soft_age_squared",
+                "medium_age_squared",
+                "race_lap",
+                "race_lap_squared",
+                "is_new_regulation_era",
+                "era_tyre_age",
+                "era_race_lap",
+                "track_temperature",
+                "air_temperature",
+                "humidity",
+                "rainfall",
+                "temperature_difference",
+                "temperature_tyre_interaction",
+                "driver_pace_last_3",
+                "driver_pace_last_5",
+                "driver_consistency_last_5",
+                "driver_prior_races",
+                "driver_pace_momentum",
+                "team_pace_last_3",
+                "team_pace_last_5",
+                "team_consistency_last_5",
+                "team_prior_races",
+                "team_pace_momentum",
+                "driver_vs_team_pace",
+                "previous_lap_time_relative",
+                "rolling_pace_3_relative",
+                "rolling_pace_5_relative",
+                "rolling_pace_10_relative",
+                "rolling_std_5_relative",
+                "live_pace_momentum_relative"
+            ],
+            "categorical_features": [
+                "circuit_short_name",
+                "compound",
+                "driver_number",
+                "team_name"
+            ],
+            "evaluation_model_file": "live_race_evaluation_model.joblib",
+            "forecast_model_file": "live_race_forecast_model.joblib",
+            "validation_rmse": 10.468930395430426,
+            "test_metrics": {
+                "architecture": "live_race",
+                "model": "Random Forest",
+                "observations": 4866,
+                "mae": 1.1872399695482658,
+                "rmse": 6.866891048307546,
+                "r_squared": 0.6269592639598056,
+                "relative_r_squared": -7.654114073925264,
+                "bias": -0.7734432284845278,
+                "median_absolute_error": 0.31707449520280306
+            }
+        }
+    },
+    "live_prediction_improvement_pct": -107.67636103682574,
+    "interval_method": "Empirical chronological residual quantiles",
+    "nominal_interval_coverage": 0.9,
+    "forecast_model_status": "Candidate \u2014 historical backtesting required",
+    "created_at": "2026-11-28T01:14:32.693867+00:00"
+}
+
+--- models/simulation_metadata.json ---
+{
+    "model": "Ridge Regression V2",
+    "race": "2024 Bahrain Grand Prix",
+    "driver_number": "1",
+    "total_laps": 57,
+    "pit_loss_assumption": 23.0,
+    "pit_loss_std": 1.0,
+    "monte_carlo_runs": 1000,
+    "features": [
+        "tyre_age",
+        "tyre_age_squared",
+        "soft_age_interaction",
+        "soft_age_squared_interaction",
+        "race_progress",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall",
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "numeric_features": [
+        "tyre_age",
+        "tyre_age_squared",
+        "soft_age_interaction",
+        "soft_age_squared_interaction",
+        "race_progress",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall"
+    ],
+    "categorical_features": [
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "strategies": {
+        "A - One Stop": [
+            [
+                "SOFT",
+                20
+            ],
+            [
+                "HARD",
+                37
+            ]
+        ],
+        "B - Two Stops": [
+            [
+                "SOFT",
+                15
+            ],
+            [
+                "HARD",
+                22
+            ],
+            [
+                "SOFT",
+                20
+            ]
+        ],
+        "C - Early Pit": [
+            [
+                "SOFT",
+                12
+            ],
+            [
+                "HARD",
+                23
+            ],
+            [
+                "SOFT",
+                22
+            ]
+        ],
+        "D - Hard Finish": [
+            [
+                "SOFT",
+                15
+            ],
+            [
+                "HARD",
+                21
+            ],
+            [
+                "HARD",
+                21
+            ]
+        ]
+    },
+    "random_seed": 42,
+    "weather_assumption": "Constant dry conditions",
+    "starting_tire_age": 0,
+    "observed_age_support": {
+        "HARD": {
+            "min": 1,
+            "max": 24,
+            "count": 569
+        },
+        "SOFT": {
+            "min": 1,
+            "max": 18,
+            "count": 226
+        }
+    }
+}
+
+--- REPORT SCHEMAS ---
+
+--- reports/08e/dataset_audit.csv ---
+Columns: ['dataset', 'rows', 'columns', 'duplicate_rows', 'missing_target', 'nonpositive_target', 'infinite_target', 'minimum_lap_time', 'median_lap_time', 'maximum_lap_time']
+  dataset  rows  columns  duplicate_rows  missing_target  nonpositive_target  infinite_target  minimum_lap_time  median_lap_time  maximum_lap_time
+ Pre-race 39587       42               0               0                   0                0            67.924           86.101          1168.144
+Live race 34882       48               0               0                   0                0            67.924           86.052          1168.144
+
+--- reports/08e/diagnostic_flagged_laps.csv ---
+Columns: ['session_key', 'session_date_start', 'year', 'lap_number', 'dataset_split', 'lap_duration', 'relative_lap_time', 'circuit_reference_pace', 'prior_circuit_races', 'tyre_age', 'tyre_age_squared', 'laps_in_stint', 'soft_age', 'medium_age', 'soft_age_squared', 'medium_age_squared', 'race_lap', 'race_lap_squared', 'is_new_regulation_era', 'era_tyre_age', 'era_race_lap', 'track_temperature', 'air_temperature', 'humidity', 'rainfall', 'temperature_difference', 'temperature_tyre_interaction', 'driver_pace_last_3', 'driver_pace_last_5', 'driver_consistency_last_5', 'driver_prior_races', 'driver_pace_momentum', 'team_pace_last_3', 'team_pace_last_5', 'team_consistency_last_5', 'team_prior_races', 'team_pace_momentum', 'driver_vs_team_pace', 'previous_lap_time_relative', 'rolling_pace_3_relative', 'rolling_pace_5_relative', 'rolling_pace_10_relative', 'rolling_std_5_relative', 'live_pace_momentum_relative', 'circuit_short_name', 'compound', 'driver_number', 'team_name', 'circuit_pace_delta', 'circuit_pace_ratio', 'is_extreme_lap', 'is_slow_lap', 'is_zero_tyre_age', 'drivers_observed', 'slow_lap_share', 'median_pace_delta', 'suspected_race_disruption', 'previous_observed_lap', 'observed_lap_gap', 'has_lap_gap', 'candidate_clean_lap']
+ session_key        session_date_start  year  lap_number dataset_split  lap_duration  relative_lap_time  circuit_reference_pace  prior_circuit_races  tyre_age  tyre_age_squared  laps_in_stint  soft_age  medium_age  soft_age_squared  medium_age_squared  race_lap  race_lap_squared  is_new_regulation_era  era_tyre_age  era_race_lap  track_temperature  air_temperature  humidity  rainfall  temperature_difference  temperature_tyre_interaction  driver_pace_last_3  driver_pace_last_5  driver_consistency_last_5  driver_prior_races  driver_pace_momentum  team_pace_last_3  team_pace_last_5  team_consistency_last_5  team_prior_races  team_pace_momentum  driver_vs_team_pace  previous_lap_time_relative  rolling_pace_3_relative  rolling_pace_5_relative  rolling_pace_10_relative  rolling_std_5_relative  live_pace_momentum_relative circuit_short_name compound  driver_number       team_name  circuit_pace_delta  circuit_pace_ratio  is_extreme_lap  is_slow_lap  is_zero_tyre_age  drivers_observed  slow_lap_share  median_pace_delta  suspected_race_disruption  previous_observed_lap  observed_lap_gap  has_lap_gap  candidate_clean_lap
+        9839 2025-12-07 13:00:00+00:00  2025           4         train        89.563          -0.001026                  89.655                    1       3.0               9.0            4.0       0.0         3.0               0.0                 9.0         4                16                      0           0.0             0               31.5             26.8      60.0       0.0                     4.7                          94.5           -0.010681           -0.007613                   0.011838                45.0             -0.003068         -0.002458         -0.001632                 0.012171              46.0           -0.000827            -0.005981                   -0.001115                -0.003558                -0.003558                 -0.003558                0.003454                     0.000000 Yas Marina Circuit   MEDIUM              1 Red Bull Racing              -0.092            0.998974           False        False             False                20             0.0             0.8935                      False                    NaN               NaN        False                 True
+        9839 2025-12-07 13:00:00+00:00  2025           5         train        89.695           0.000446                  89.655                    1       4.0              16.0            5.0       0.0         4.0               0.0                16.0         5                25                      0           0.0             0               31.2             26.8      61.0       0.0                     4.4                         124.8           -0.010681           -0.007613                   0.011838                45.0             -0.003068         -0.002458         -0.001632                 0.012171              46.0           -0.000827            -0.005981                   -0.001026                -0.002714                -0.002714                 -0.002714                0.002847                     0.000000 Yas Marina Circuit   MEDIUM              1 Red Bull Racing               0.040            1.000446           False        False             False                20             0.0             0.5665                      False                    4.0               1.0        False                 True
+        9839 2025-12-07 13:00:00+00:00  2025           6         train        89.772           0.001305                  89.655                    1       5.0              25.0            6.0       0.0         5.0               0.0                25.0         6                36                      0           0.0             0               31.3             26.8      61.0       0.0                     4.5                         156.5           -0.010681           -0.007613                   0.011838                45.0             -0.003068         -0.002458         -0.001632                 0.012171              46.0           -0.000827            -0.005981                    0.000446                -0.000565                -0.001924                 -0.001924                0.002811                     0.001359 Yas Marina Circuit   MEDIUM              1 Red Bull Racing               0.117            1.001305           False        False             False                20             0.0             0.6120                      False                    5.0               1.0        False                 True
+
+--- reports/08e/driver_81_audit.csv ---
+Columns: ['session_key', 'session_date_start', 'year', 'lap_number', 'dataset_split', 'lap_duration', 'relative_lap_time', 'circuit_reference_pace', 'prior_circuit_races', 'tyre_age', 'tyre_age_squared', 'laps_in_stint', 'soft_age', 'medium_age', 'soft_age_squared', 'medium_age_squared', 'race_lap', 'race_lap_squared', 'is_new_regulation_era', 'era_tyre_age', 'era_race_lap', 'track_temperature', 'air_temperature', 'humidity', 'rainfall', 'temperature_difference', 'temperature_tyre_interaction', 'driver_pace_last_3', 'driver_pace_last_5', 'driver_consistency_last_5', 'driver_prior_races', 'driver_pace_momentum', 'team_pace_last_3', 'team_pace_last_5', 'team_consistency_last_5', 'team_prior_races', 'team_pace_momentum', 'driver_vs_team_pace', 'previous_lap_time_relative', 'rolling_pace_3_relative', 'rolling_pace_5_relative', 'rolling_pace_10_relative', 'rolling_std_5_relative', 'live_pace_momentum_relative', 'circuit_short_name', 'compound', 'driver_number', 'team_name', 'circuit_pace_delta', 'circuit_pace_ratio']
+ session_key        session_date_start  year  lap_number dataset_split  lap_duration  relative_lap_time  circuit_reference_pace  prior_circuit_races  tyre_age  tyre_age_squared  laps_in_stint  soft_age  medium_age  soft_age_squared  medium_age_squared  race_lap  race_lap_squared  is_new_regulation_era  era_tyre_age  era_race_lap  track_temperature  air_temperature  humidity  rainfall  temperature_difference  temperature_tyre_interaction  driver_pace_last_3  driver_pace_last_5  driver_consistency_last_5  driver_prior_races  driver_pace_momentum  team_pace_last_3  team_pace_last_5  team_consistency_last_5  team_prior_races  team_pace_momentum  driver_vs_team_pace  previous_lap_time_relative  rolling_pace_3_relative  rolling_pace_5_relative  rolling_pace_10_relative  rolling_std_5_relative  live_pace_momentum_relative circuit_short_name compound  driver_number team_name  circuit_pace_delta  circuit_pace_ratio
+       11377 2026-09-26 11:00:00+00:00  2026           4          test       109.039           0.014418               107.48925                    2       3.0               9.0            4.0       3.0         0.0               9.0                 0.0         4                16                      1           3.0             4               45.4             26.4      59.6       0.0                    19.0                         136.2           -0.009326           -0.010645                   0.096798                58.0              0.001319         -0.012007          -0.01264                 0.097149              60.0            0.000633             0.001995                    0.018725                 0.020144                 0.020144                  0.020144                0.002006                     0.000000               Baku     SOFT             81   McLaren             1.54975            1.014418
+       11377 2026-09-26 11:00:00+00:00  2026           5          test       108.716           0.011413               107.48925                    2       4.0              16.0            5.0       4.0         0.0              16.0                 0.0         5                25                      1           4.0             5               46.2             26.3      59.1       0.0                    19.9                         184.8           -0.009326           -0.010645                   0.096798                58.0              0.001319         -0.012007          -0.01264                 0.097149              60.0            0.000633             0.001995                    0.014418                 0.018235                 0.018235                  0.018235                0.003598                     0.000000               Baku     SOFT             81   McLaren             1.22675            1.011413
+       11377 2026-09-26 11:00:00+00:00  2026           6          test       107.999           0.004742               107.48925                    2       5.0              25.0            6.0       5.0         0.0              25.0                 0.0         6                36                      1           5.0             6               45.3             26.4      57.1       0.0                    18.9                         226.5           -0.009326           -0.010645                   0.096798                58.0              0.001319         -0.012007          -0.01264                 0.097149              60.0            0.000633             0.001995                    0.011413                 0.014852                 0.016530                  0.016530                0.004502                    -0.001678               Baku     SOFT             81   McLaren             0.50975            1.004742
+
+--- reports/08e/fresh_tyre_summary.csv ---
+Columns: ['compound', 'tyre_age', 'observations', 'median_pace_delta', 'mean_pace_delta', 'std_pace_delta']
+compound  tyre_age  observations  median_pace_delta  mean_pace_delta  std_pace_delta
+    HARD       1.0             5           -2.20100         -2.02120        0.543752
+    HARD       2.0            10           -2.07100          6.01620       23.735415
+    HARD       3.0           413           -0.16925         -0.26518        2.886050
+
+--- reports/08e/las_vegas_audit.csv ---
+Columns: ['session_key', 'session_date_start', 'year', 'lap_number', 'dataset_split', 'lap_duration', 'relative_lap_time', 'circuit_reference_pace', 'prior_circuit_races', 'tyre_age', 'tyre_age_squared', 'laps_in_stint', 'soft_age', 'medium_age', 'soft_age_squared', 'medium_age_squared', 'race_lap', 'race_lap_squared', 'is_new_regulation_era', 'era_tyre_age', 'era_race_lap', 'track_temperature', 'air_temperature', 'humidity', 'rainfall', 'temperature_difference', 'temperature_tyre_interaction', 'driver_pace_last_3', 'driver_pace_last_5', 'driver_consistency_last_5', 'driver_prior_races', 'driver_pace_momentum', 'team_pace_last_3', 'team_pace_last_5', 'team_consistency_last_5', 'team_prior_races', 'team_pace_momentum', 'driver_vs_team_pace', 'previous_lap_time_relative', 'rolling_pace_3_relative', 'rolling_pace_5_relative', 'rolling_pace_10_relative', 'rolling_std_5_relative', 'live_pace_momentum_relative', 'circuit_short_name', 'compound', 'driver_number', 'team_name', 'circuit_pace_delta', 'circuit_pace_ratio']
+ session_key        session_date_start  year  lap_number dataset_split  lap_duration  relative_lap_time  circuit_reference_pace  prior_circuit_races  tyre_age  tyre_age_squared  laps_in_stint  soft_age  medium_age  soft_age_squared  medium_age_squared  race_lap  race_lap_squared  is_new_regulation_era  era_tyre_age  era_race_lap  track_temperature  air_temperature  humidity  rainfall  temperature_difference  temperature_tyre_interaction  driver_pace_last_3  driver_pace_last_5  driver_consistency_last_5  driver_prior_races  driver_pace_momentum  team_pace_last_3  team_pace_last_5  team_consistency_last_5  team_prior_races  team_pace_momentum  driver_vs_team_pace  previous_lap_time_relative  rolling_pace_3_relative  rolling_pace_5_relative  rolling_pace_10_relative  rolling_std_5_relative  live_pace_momentum_relative circuit_short_name compound  driver_number team_name  circuit_pace_delta  circuit_pace_ratio
+       11420 2026-11-22 04:00:00+00:00  2026           4          test        99.131           0.019028                   97.28                    2       3.0               9.0            4.0       3.0         0.0               9.0                 0.0         4                16                      1           3.0             4               14.4             12.2      32.0       0.0                     2.2                          43.2           -0.014424           -0.010935                   0.080016                65.0              -0.00349         -0.012223          -0.00947                  0.06207              66.0           -0.002752            -0.001464                    0.021063                 0.025128                 0.025128                  0.025128                0.005750                     0.000000          Las Vegas     SOFT              1   McLaren               1.851            1.019028
+       11420 2026-11-22 04:00:00+00:00  2026           5          test       100.520           0.033306                   97.28                    2       4.0              16.0            5.0       4.0         0.0              16.0                 0.0         5                25                      1           4.0             5               14.4             12.4      31.5       0.0                     2.0                          57.6           -0.014424           -0.010935                   0.080016                65.0              -0.00349         -0.012223          -0.00947                  0.06207              66.0           -0.002752            -0.001464                    0.019028                 0.023095                 0.023095                  0.023095                0.005379                     0.000000          Las Vegas     SOFT              1   McLaren               3.240            1.033306
+       11420 2026-11-22 04:00:00+00:00  2026           6          test        99.921           0.027148                   97.28                    2       5.0              25.0            6.0       5.0         0.0              25.0                 0.0         6                36                      1           5.0             6                0.0             12.4      31.5       0.0                   -12.4                           0.0           -0.014424           -0.010935                   0.080016                65.0              -0.00349         -0.012223          -0.00947                  0.06207              66.0           -0.002752            -0.001464                    0.033306                 0.024465                 0.025648                  0.025648                0.006735                    -0.001182          Las Vegas     SOFT              1   McLaren               2.641            1.027148
+
+--- reports/08e/missing_values.csv ---
+Columns: ['Unnamed: 0', 'missing_count', 'missing_pct']
+         Unnamed: 0  missing_count  missing_pct
+driver_vs_team_pace            429     1.229861
+ driver_pace_last_3            309     0.885844
+ driver_pace_last_5            309     0.885844
+
+--- reports/08e/pace_feature_audit.csv ---
+Columns: ['Unnamed: 0', 'count', 'mean', 'std', 'min', '1%', '5%', '50%', '95%', '99%', '99.9%', 'max']
+        Unnamed: 0   count      mean      std       min        1%        5%       50%      95%      99%    99.9%       max
+ relative_lap_time 34882.0 -0.006769 0.082581 -0.149885 -0.130759 -0.106193 -0.002621 0.045918 0.073015 0.198189 13.140638
+driver_pace_last_3 34573.0  0.001758 0.012906 -0.021947 -0.019628 -0.015580  0.002299 0.020857 0.032679 0.114429  0.114429
+driver_pace_last_5 34573.0  0.001674 0.011749 -0.021179 -0.018755 -0.014967  0.002587 0.019372 0.030664 0.079836  0.080381
+
+--- reports/08e/pace_threshold_summary.csv ---
+Columns: ['pace_delta_threshold', 'lap_count', 'percentage']
+ pace_delta_threshold  lap_count  percentage
+                    2       6253   17.926151
+                    5        732    2.098504
+                   10        195    0.559028
+
+--- reports/08e/refined_metrics.csv ---
+Columns: ['model', 'split', 'population', 'n', 'mae', 'rmse', 'bias', 'p95']
+                model      split    population     n      mae      rmse      bias      p95
+A_original_population validation matched_clean 10893 3.135144  3.888563 -1.951437 7.945054
+A_original_population validation   matched_all 10896 3.242236 11.084728 -2.058856 7.978358
+     A_clean_relative validation matched_clean 10893 3.248626  4.031719 -2.138000 8.032281
+
+--- reports/08e/refined_predictions.csv ---
+Columns: ['session_key', 'driver_number', 'race_lap', 'compound', 'tyre_age', 'lap_duration', 'clean', 'prediction', 'error', 'model', 'split', 'population']
+ session_key  driver_number  race_lap compound  tyre_age  lap_duration  clean  prediction     error                 model      split    population
+       11234              1         4   MEDIUM       3.0        85.857   True   82.686936 -3.170064 A_original_population validation matched_clean
+       11234              1         5   MEDIUM       4.0        85.573   True   82.672047 -2.900953 A_original_population validation matched_clean
+       11234              1         6   MEDIUM       5.0        85.036   True   82.614490 -2.421510 A_original_population validation matched_clean
+
+--- reports/08e/suspected_race_events.csv ---
+Columns: ['session_key', 'race_lap', 'drivers_observed', 'median_pace_delta', 'median_pace_ratio', 'slow_observations', 'observations', 'slow_lap_share', 'suspected_race_disruption']
+ session_key  race_lap  drivers_observed  median_pace_delta  median_pace_ratio  slow_observations  observations  slow_lap_share  suspected_race_disruption
+        9839         4                20             0.8935           1.009966                  0            20             0.0                      False
+        9839         5                20             0.5665           1.006319                  0            20             0.0                      False
+        9839         6                20             0.6120           1.006826                  0            20             0.0                      False
+
+--- reports/best_strategy_by_stops.csv ---
+Columns: ['pit_stops', 'pit_laps', 'strategy', 'driving_time', 'pit_loss', 'total_race_time', 'gap_to_fastest', 'rank']
+ pit_stops     pit_laps                                                 strategy  driving_time  pit_loss  total_race_time  gap_to_fastest  rank
+         2     (19, 38)               [('HARD', 19), ('SOFT', 19), ('SOFT', 19)]   5443.039986      46.0      5489.039986        0.000000     1
+         3 (14, 28, 42) [('HARD', 14), ('HARD', 14), ('HARD', 14), ('SOFT', 15)]   5430.390101      69.0      5499.390101       10.350115   355
+
+--- reports/calibration_predictions.csv ---
+Columns: ['year', 'session_key', 'session_date_start', 'circuit_short_name', 'driver_number', 'team_name', 'lap_number', 'compound', 'tyre_age', 'lap_duration', 'circuit_reference_pace', 'relative_lap_time', 'predicted_relative_pace', 'predicted_lap_time', 'residual', 'absolute_error', 'squared_error', 'model', 'architecture']
+ year  session_key        session_date_start circuit_short_name  driver_number team_name  lap_number compound  tyre_age  lap_duration  circuit_reference_pace  relative_lap_time  predicted_relative_pace  predicted_lap_time  residual  absolute_error  squared_error         model architecture
+ 2026        11234 2026-03-08 04:00:00+00:00          Melbourne              1   McLaren           2   MEDIUM       1.0        87.344                  82.609           0.057318                 0.002019           82.775754  4.568246        4.568246      20.868876 Random Forest     pre_race
+ 2026        11234 2026-03-08 04:00:00+00:00          Melbourne              1   McLaren           3   MEDIUM       2.0        86.863                  82.609           0.051496                 0.002019           82.775754  4.087246        4.087246      16.705584 Random Forest     pre_race
+ 2026        11234 2026-03-08 04:00:00+00:00          Melbourne              1   McLaren           4   MEDIUM       3.0        85.857                  82.609           0.039318                 0.002019           82.775754  3.081246        3.081246       9.494080 Random Forest     pre_race
+
+--- reports/circuit_coverage.csv ---
+Columns: ['circuit_short_name', '2024', '2025', '2026']
+circuit_short_name  2024  2025  2026
+            Austin     1     1     1
+              Baku     1     1     1
+         Catalunya     1     1     1
+
+--- reports/circuit_history.csv ---
+Columns: ['session_key', 'session_date_start', 'year', 'circuit_short_name', 'race_median_pace', 'pace_observations', 'circuit_reference_pace', 'prior_circuit_races']
+ session_key        session_date_start  year circuit_short_name  race_median_pace  pace_observations  circuit_reference_pace  prior_circuit_races
+        9472 2024-03-02 15:00:00+00:00  2024             Sakhir           96.8900               1004                     NaN                    0
+        9480 2024-03-09 17:00:00+00:00  2024             Jeddah           94.1565                798                     NaN                    0
+        9488 2024-03-24 04:00:00+00:00  2024          Melbourne           82.6090                857                     NaN                    0
+
+--- reports/circuit_prediction_errors.csv ---
+Columns: ['architecture', 'circuit_short_name', 'observations', 'mae', 'mse', 'bias', 'rmse']
+architecture circuit_short_name  observations      mae       mse      bias     rmse
+   live_race             Austin           842 0.420507  0.405037 -0.095818 0.636425
+   live_race               Baku           697 0.445443  0.438613 -0.220316 0.662279
+   live_race         Interlagos           769 1.045001 31.684546 -0.321766 5.628903
+
+--- reports/collection_manifest.csv ---
+Columns: ['year', 'session_key', 'endpoint', 'file_path', 'rows', 'status', 'message', 'circuit', 'collected_at', 'successful']
+ year  session_key endpoint                                                                      file_path  rows status                   message circuit                     collected_at  successful
+ 2024         9472     laps    /Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/laps.csv  1129 cached Passed minimum validation  Sakhir 2026-11-27T23:49:19.138228+00:00        True
+ 2024         9472   stints  /Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/stints.csv    63 cached Passed minimum validation  Sakhir 2026-11-27T23:49:19.141833+00:00        True
+ 2024         9472  weather /Users/caitlinyeung/f1-race-intelligence/data/raw/openf1/2024/9472/weather.csv   157 cached Passed minimum validation  Sakhir 2026-11-27T23:49:19.144570+00:00        True
+
+--- reports/compound_degradation_summary.csv ---
+Columns: ['compound', 'observations', 'baseline_lap_time', 'degradation_rate', 'r_squared']
+compound  observations  baseline_lap_time  degradation_rate  r_squared
+    SOFT           293          97.684135         -0.041906    0.01369
+    HARD           731          96.533785          0.021479    0.01622
+
+--- reports/compound_prediction_errors.csv ---
+Columns: ['architecture', 'compound', 'observations', 'mae', 'mse', 'bias', 'rmse']
+architecture compound  observations      mae       mse      bias     rmse
+   live_race     HARD           371 0.473380  0.482114 -0.108171 0.694344
+   live_race   MEDIUM          1446 0.603368 11.580639 -0.222477 3.403034
+   live_race     SOFT          3049 1.551005 69.704111 -1.115691 8.348899
+
+--- reports/dataset_split_observations.csv ---
+Columns: ['dataset_split', 'races', 'observations']
+dataset_split  races  observations
+        train     23         21454
+   validation     13         12538
+         test      6          5595
+
+--- reports/degradation_model_comparison.csv ---
+Columns: ['model', 'r_squared', 'adjusted_r_squared', 'aic', 'bic', 'rmse']
+                   model  r_squared  adjusted_r_squared         aic         bic     rmse
+      M1 - Simple Linear   0.000072           -0.000906 3384.111663 3393.974607 1.260498
+      M2 - Race Progress   0.601125            0.600343 2445.021056 2459.815472 0.796116
+M3 - Driver and Compound   0.869729            0.866866 1339.131364 1452.555216 0.454969
+
+--- reports/degradation_validation.csv ---
+Columns: ['model', 'test_mae', 'test_rmse']
+                   model  test_mae  test_rmse
+      M1 - Simple Linear  1.677200   1.822919
+      M2 - Race Progress  0.601898   0.792122
+M3 - Driver and Compound  0.355042   0.502433
+
+--- reports/driver_history.csv ---
+Columns: ['session_key', 'session_date_start', 'year', 'driver_number', 'driver_race_pace', 'driver_race_consistency', 'driver_race_observations', 'driver_pace_last_3', 'driver_pace_last_5', 'driver_consistency_last_5', 'driver_prior_races', 'driver_pace_momentum']
+ session_key        session_date_start  year  driver_number  driver_race_pace  driver_race_consistency  driver_race_observations  driver_pace_last_3  driver_pace_last_5  driver_consistency_last_5  driver_prior_races  driver_pace_momentum
+        9472 2024-03-02 15:00:00+00:00  2024              1         -0.013510                 0.011066                        51                 NaN                 NaN                        NaN                   0                   NaN
+        9472 2024-03-02 15:00:00+00:00  2024             11         -0.006853                 0.010833                        51                 NaN                 NaN                        NaN                   0                   NaN
+        9472 2024-03-02 15:00:00+00:00  2024             16         -0.001342                 0.011702                        51                 NaN                 NaN                        NaN                   0                   NaN
+
+--- reports/driver_prediction_errors.csv ---
+Columns: ['architecture', 'driver_number', 'observations', 'mae', 'mse', 'bias', 'rmse']
+architecture  driver_number  observations      mae       mse      bias     rmse
+   live_race              1           237 1.077873 42.862965 -0.718964 6.546981
+   live_race             10           235 1.003540 40.256935 -0.587330 6.344835
+   live_race             11           223 1.556812 53.495259 -1.066604 7.314045
+
+--- reports/endpoint_coverage.csv ---
+Columns: ['endpoint', 'expected_datasets', 'successful_datasets', 'total_rows', 'completion_rate']
+ endpoint  expected_datasets  successful_datasets  total_rows  completion_rate
+  drivers                 71                   71        1464         1.000000
+intervals                 71                   69     1690084         0.971831
+     laps                 71                   69       77509         0.971831
+
+--- reports/etl_circuit_coverage.csv ---
+Columns: ['circuit_short_name', '2024', '2025', '2026']
+circuit_short_name  2024  2025  2026
+            Austin     1     1     1
+              Baku     1     1     1
+         Catalunya     1     1     1
+
+--- reports/etl_manifest.csv ---
+Columns: ['year', 'session_key', 'circuit', 'raw_laps', 'cleaned_laps', 'drivers', 'valid_lap_times', 'preliminary_pace_laps', 'tire_coverage', 'weather_coverage', 'driver_coverage', 'race_control_events', 'status', 'output_path', 'processing_seconds', 'message']
+ year  session_key   circuit  raw_laps  cleaned_laps  drivers  valid_lap_times  preliminary_pace_laps  tire_coverage  weather_coverage  driver_coverage  race_control_events  status                                                                                   output_path  processing_seconds  message
+ 2024         9472    Sakhir    1129.0        1129.0     20.0           1129.0                 1024.0       1.000000          1.000000              1.0                 71.0 success /Users/caitlinyeung/f1-race-intelligence/data/interim/multi_season/2024/9472/cleaned_laps.csv              0.0881      NaN
+ 2024         9480    Jeddah     902.0         902.0     20.0            900.0                  842.0       0.997783          1.000000              1.0                 68.0 success /Users/caitlinyeung/f1-race-intelligence/data/interim/multi_season/2024/9480/cleaned_laps.csv              0.0380      NaN
+ 2024         9488 Melbourne     998.0         998.0     19.0            994.0                  904.0       0.996994          0.998998              1.0                 84.0 success /Users/caitlinyeung/f1-race-intelligence/data/interim/multi_season/2024/9488/cleaned_laps.csv              0.0438      NaN
+
+--- reports/etl_quality_scorecard.csv ---
+Columns: ['metric', 'value', 'percentage']
+         metric    value  percentage
+Unique lap keys 1.000000  100.000000
+Valid lap times 0.997049   99.704888
+  Tire coverage 0.997911   99.791071
+
+--- reports/excluded_races.csv ---
+Columns: ['session_key', 'session_type', 'session_name', 'date_start', 'date_end', 'meeting_key', 'circuit_key', 'circuit_short_name', 'country_key', 'country_code', 'country_name', 'location', 'gmt_offset', 'year', 'is_cancelled', 'exclusion_reason']
+ session_key session_type session_name                date_start                  date_end  meeting_key  circuit_key circuit_short_name  country_key country_code country_name location gmt_offset  year  is_cancelled                    exclusion_reason
+       11261         Race         Race 2026-04-12 15:00:00+00:00 2026-04-12 17:00:00+00:00         1282           63             Sakhir           36          BRN      Bahrain   Sakhir   03:00:00  2026          True Original 2026 Sakhir race cancelled
+
+--- reports/feature_ablation_results.csv ---
+Columns: ['architecture', 'model', 'observations', 'mae', 'rmse', 'r_squared', 'relative_r_squared', 'bias', 'median_absolute_error', 'features', 'rmse_improvement', 'improvement_pct']
+architecture                 model  observations      mae      rmse  r_squared  relative_r_squared     bias  median_absolute_error  features  rmse_improvement  improvement_pct
+    ablation    01 Circuit + Tires         10896 3.410302 11.068277   0.405762           -0.046443 3.162023               3.118946        11               NaN              NaN
+    ablation 02 + Race Progression         10896 3.219966 11.048405   0.407894           -0.042802 2.750225               2.911616        16          0.019872         0.179542
+    ablation          03 + Weather         10896 3.137338 10.960291   0.417301           -0.025597 2.641018               2.808867        22          0.088114         0.797526
+
+--- reports/feature_correlation_matrix.csv ---
+Columns: ['index', 'relative_lap_time', 'tyre_age', 'race_lap', 'track_temperature', 'driver_pace_last_3', 'driver_pace_last_5', 'team_pace_last_3', 'team_pace_last_5', 'driver_vs_team_pace', 'previous_lap_time_relative', 'rolling_pace_3_relative', 'rolling_pace_5_relative', 'rolling_pace_10_relative', 'rolling_std_5_relative', 'live_pace_momentum_relative']
+            index  relative_lap_time  tyre_age  race_lap  track_temperature  driver_pace_last_3  driver_pace_last_5  team_pace_last_3  team_pace_last_5  driver_vs_team_pace  previous_lap_time_relative  rolling_pace_3_relative  rolling_pace_5_relative  rolling_pace_10_relative  rolling_std_5_relative  live_pace_momentum_relative
+relative_lap_time           1.000000 -0.073581 -0.130500           0.101723            0.099176            0.107497          0.104181          0.110060             0.006302                    0.447858                 0.291790                 0.315601                  0.354148                0.039582                    -0.030736
+         tyre_age          -0.073581  1.000000  0.461947          -0.021614            0.006785            0.005711          0.005116          0.006775            -0.000781                   -0.133482                -0.121158                -0.144083                 -0.181209               -0.072991                     0.061966
+         race_lap          -0.130500  0.461947  1.000000          -0.014450           -0.036430           -0.039799         -0.035437         -0.039529            -0.004068                   -0.248817                -0.178636                -0.201876                 -0.243062               -0.038757                     0.056629
+
+--- reports/feature_dictionary.csv ---
+Columns: ['feature', 'feature_group', 'pre_race_model', 'live_race_model', 'availability', 'data_type']
+               feature feature_group  pre_race_model  live_race_model                   availability data_type
+circuit_reference_pace       circuit            True             True                     Historical   numeric
+   prior_circuit_races       circuit            True             True                     Historical   numeric
+              tyre_age          tire            True             True Scenario or current race state   numeric
+
+--- reports/feature_engineering_scorecard.csv ---
+Columns: ['metric', 'value']
+            metric  value
+Historical seasons      3
+  Historical races     68
+   Unique circuits     26
+
+--- reports/feature_importance.csv ---
+Columns: ['feature', 'importance', 'std']
+      feature  importance      std
+     tyre_age    0.400689 0.014958
+    team_name    0.148664 0.012696
+rolling_avg_3    0.129403 0.008555
+
+--- reports/feature_missingness.csv ---
+Columns: ['feature', 'missing_count', 'missing_percentage']
+            feature  missing_count  missing_percentage
+driver_vs_team_pace            429            1.229861
+ driver_pace_last_3            309            0.885844
+ driver_pace_last_5            309            0.885844
+
+--- reports/historical_circuit_pace.csv ---
+Columns: ['circuit_short_name', 'observations', 'mean', 'median', 'std']
+circuit_short_name  observations      mean  median       std
+         Spielberg          3574 72.320382 71.4620  4.510286
+         Zandvoort          3832 79.123307 76.6665 10.382188
+          Montreal          3479 81.638850 77.7020  9.082556
+
+--- reports/historical_strategy_comparison.csv ---
+Columns: ['strategy', 'pit_stops', 'estimated_time', 'time_saved']
+  strategy  pit_stops  estimated_time  time_saved
+Historical          2     5494.057145    0.000000
+ Optimized          2     5489.039986    5.017158
+
+--- reports/hyperparameter_tuning.csv ---
+Columns: ['model', 'mae', 'rmse', 'r_squared', 'max_depth', 'min_samples_leaf']
+        model      mae     rmse  r_squared  max_depth  min_samples_leaf
+Random Forest 0.521291 0.727230   0.439539          4                 3
+Random Forest 0.530468 0.750373   0.403299          4                 5
+Random Forest 0.581094 0.818183   0.290580          4                10
+
+--- reports/improvement_breakdown.csv ---
+Columns: ['source', 'time_saved']
+               source  time_saved
+ Fresh starting tires    4.544877
+Strategy optimization    0.472281
+    Total improvement    5.017158
+
+--- reports/lap_inventory.csv ---
+Columns: ['year', 'session_key', 'lap_observations', 'drivers', 'max_observed_lap']
+ year  session_key  lap_observations  drivers  max_observed_lap
+ 2024         9472              1129       20                57
+ 2024         9480               902       20                50
+ 2024         9488               998       19                58
+
+--- reports/lap_time_predictions.csv ---
+Columns: ['meeting_key', 'session_key', 'driver_number', 'lap_number', 'date_start', 'duration_sector_1', 'duration_sector_2', 'duration_sector_3', 'i1_speed', 'i2_speed', 'is_pit_out_lap', 'lap_duration', 'st_speed', 'stint_number', 'lap_start', 'lap_end', 'compound', 'tyre_age_at_start', 'full_name', 'name_acronym', 'team_name', 'year', 'country_name', 'circuit_short_name', 'date', 'air_temperature', 'track_temperature', 'humidity', 'rainfall', 'wind_speed', 'wind_direction', 'pit_event_count_x', 'has_pit_event', 'pit_event_count_y', 'pit_event_count', 'is_first_lap', 'has_valid_lap_time', 'has_tire_data', 'has_weather_data', 'is_preliminary_pace_lap', 'tyre_age', 'laps_in_stint', 'is_new_stint', 'tyre_age_squared', 'total_race_laps', 'race_progress', 'race_progress_pct', 'laps_remaining', 'fuel_load_proxy', 'previous_lap_time', 'pace_lap_time', 'rolling_avg_3', 'rolling_avg_5', 'rolling_std_5', 'previous_lap_delta', 'temperature_difference', 'tyre_temperature_interaction', 'compound_HARD', 'compound_SOFT', 'compound_nan', 'predicted_lap_time', 'residual', 'absolute_error']
+ meeting_key  session_key  driver_number  lap_number                       date_start  duration_sector_1  duration_sector_2  duration_sector_3  i1_speed  i2_speed  is_pit_out_lap  lap_duration  st_speed  stint_number  lap_start  lap_end compound  tyre_age_at_start      full_name name_acronym       team_name  year country_name circuit_short_name                             date  air_temperature  track_temperature  humidity  rainfall  wind_speed  wind_direction  pit_event_count_x  has_pit_event  pit_event_count_y  pit_event_count  is_first_lap  has_valid_lap_time  has_tire_data  has_weather_data  is_preliminary_pace_lap  tyre_age  laps_in_stint  is_new_stint  tyre_age_squared  total_race_laps  race_progress  race_progress_pct  laps_remaining  fuel_load_proxy  previous_lap_time  pace_lap_time  rolling_avg_3  rolling_avg_5  rolling_std_5  previous_lap_delta  temperature_difference  tyre_temperature_interaction  compound_HARD  compound_SOFT  compound_nan  predicted_lap_time  residual  absolute_error
+        1229         9472              1          46 2024-03-02 16:16:30.705000+00:00             30.301             40.682             23.210     235.0       264           False        94.193     297.0             3         38       57     SOFT                  0 Max VERSTAPPEN          VER Red Bull Racing  2024      Bahrain             Sakhir 2024-03-02 16:15:56.753000+00:00             17.9               22.1      50.0       0.0         0.0             0.0                  0          False                NaN                0         False                True           True              True                     True         8              8         False                64               57       0.789474          78.947368              12         0.210526             94.249         94.193      94.310333        94.5776       0.449345              -0.282                     4.2                         176.8              0              1             0           94.111563  0.081437        0.081437
+        1229         9472              1          47 2024-03-02 16:18:04.873000+00:00             30.267             40.704             23.268       NaN       263           False        94.239     295.0             3         38       57     SOFT                  0 Max VERSTAPPEN          VER Red Bull Racing  2024      Bahrain             Sakhir 2024-03-02 16:17:56.731000+00:00             17.8               22.0      51.0       0.0         0.0           270.0                  0          False                NaN                0         False                True           True              True                     True         9              9         False                81               57       0.807018          80.701754              11         0.192982             94.193         94.239      94.324333        94.3582       0.227687              -0.056                     4.2                         198.0              0              1             0           94.100878  0.138122        0.138122
+        1229         9472              1          48 2024-03-02 16:19:39.113000+00:00             30.245             40.738             23.367       NaN       264           False        94.350     297.0             3         38       57     SOFT                  0 Max VERSTAPPEN          VER Red Bull Racing  2024      Bahrain             Sakhir 2024-03-02 16:18:56.724000+00:00             17.8               22.0      51.0       0.0         0.3           140.0                  0          False                NaN                0         False                True           True              True                     True        10             10         False               100               57       0.824561          82.456140              10         0.175439             94.239         94.350      94.227000        94.2726       0.149649               0.046                     4.2                         220.0              0              1             0           94.083600  0.266400        0.266400
+
+--- reports/matched_model_comparison.csv ---
+Columns: ['architecture', 'observations', 'mae', 'rmse']
+architecture  observations      mae     rmse
+    pre_race          4866 2.318855 3.306535
+   live_race          4866 1.187240 6.866891
+
+--- reports/ml_model_comparison.csv ---
+Columns: ['model', 'mae', 'rmse', 'r_squared']
+            model      mae     rmse  r_squared
+ Ridge Regression 0.407179 0.570859   0.654649
+Linear Regression 0.421075 0.582029   0.641002
+    Random Forest 0.513001 0.726352   0.440891
+
+--- reports/ml_test_results.csv ---
+Columns: ['model', 'mae', 'rmse', 'r_squared']
+                   model      mae     rmse  r_squared
+        Ridge Regression 0.386150 0.563606   0.643223
+   Previous Lap Baseline 0.352022 0.597070   0.599599
+Rolling Average Baseline 0.342295 0.522804   0.693011
+
+--- reports/monte_carlo_scenarios.csv ---
+Columns: ['soft_pace_error', 'hard_pace_error', 'soft_degradation_error', 'hard_degradation_error', 'pit_cost']
+ soft_pace_error  hard_pace_error  soft_degradation_error  hard_degradation_error  pit_cost
+        0.060943        -0.011857               -0.009039                0.024980 23.253205
+       -0.207997        -0.145857               -0.013318                0.013754 23.895218
+        0.150090        -0.082895                0.008680                0.039323 23.273321
+
+--- reports/monte_carlo_simulations.csv ---
+Columns: ['A - One Stop', 'B - Two Stops', 'C - Early Pit', 'D - Hard Finish']
+ A - One Stop  B - Two Stops  C - Early Pit  D - Hard Finish
+  5485.527883    5472.322297    5475.788931      5475.454259
+  5487.581620    5476.740849    5479.351812      5477.028137
+  5487.867977    5475.981781    5476.943981      5475.514532
+
+--- reports/monte_carlo_summary.csv ---
+Columns: ['Unnamed: 0', 'expected_time', 'median_time', 'std', 'p05', 'p95', 'gap_to_fastest', 'fastest_probability_pct']
+   Unnamed: 0  expected_time  median_time      std         p05         p95  gap_to_fastest  fastest_probability_pct
+ A - One Stop    5488.725755  5488.610543 4.360363 5481.757363 5495.774261       11.187962                      0.0
+B - Two Stops    5477.537793  5477.391485 4.444983 5470.460553 5484.609937        0.000000                     55.2
+C - Early Pit    5478.723065  5478.588258 4.422035 5471.981410 5486.092459        1.185271                     22.6
+
+--- reports/multi_season_compounds.csv ---
+Columns: ['year', 'HARD', 'INTERMEDIATE', 'MEDIUM', 'SOFT', 'WET']
+ year  HARD  INTERMEDIATE  MEDIUM  SOFT  WET
+ 2024 13778          2161    8867  1745   35
+ 2025 10774           627   10592  3308    0
+ 2026  8788           546    7804  7396    0
+
+--- reports/multi_season_feature_importance.csv ---
+Columns: ['architecture', 'feature', 'importance', 'importance_std']
+architecture                feature  importance  importance_std
+    pre_race circuit_reference_pace    0.000012    1.043936e-05
+    pre_race    prior_circuit_races    0.000000    0.000000e+00
+    pre_race               tyre_age    0.000098    3.857131e-07
+
+--- reports/multi_season_missingness.csv ---
+Columns: ['Unnamed: 0', 'missing_count', 'missing_percentage']
+Unnamed: 0  missing_count  missing_percentage
+  i1_speed          11546           15.076847
+  st_speed           6211            8.110367
+  i2_speed           1101            1.437693
+
+--- reports/multi_season_ml_scorecard.csv ---
+Columns: ['architecture', 'model', 'observations', 'mae', 'rmse', 'relative_r_squared', 'bias', 'coverage', 'average_width']
+architecture         model  observations      mae     rmse  relative_r_squared      bias  coverage  average_width
+    pre_race Random Forest          5595 2.564456 5.197495           -0.822589 -0.062666  0.906881       9.671950
+   live_race Random Forest          4866 1.187240 6.866891           -7.654114 -0.773443  0.899096       2.557287
+
+--- reports/multi_season_model_selection.csv ---
+Columns: ['architecture', 'model', 'source', 'parameters', 'validation_rmse']
+architecture         model  source                              parameters  validation_rmse
+    pre_race Random Forest   tuned {"max_depth": 6, "min_samples_leaf": 5}        12.622364
+   live_race Random Forest initial                                      {}        10.468930
+
+--- reports/multi_season_test_baselines.csv ---
+Columns: ['architecture', 'model', 'observations', 'mae', 'rmse', 'r_squared', 'relative_r_squared', 'bias', 'median_absolute_error']
+architecture                      model  observations      mae     rmse  r_squared  relative_r_squared     bias  median_absolute_error
+    pre_race Circuit Reference Baseline          5595 1.917516 3.819612   0.887800           -0.006582 0.460307               1.334500
+    pre_race Historical Median Baseline          5595 2.017381 3.880985   0.884165           -0.024703 0.781626               1.472895
+   live_race Circuit Reference Baseline          4866 1.717175 2.249702   0.959961           -0.000540 0.203537               1.316875
+
+--- reports/multi_season_test_predictions.csv ---
+Columns: ['year', 'session_key', 'session_date_start', 'circuit_short_name', 'driver_number', 'team_name', 'lap_number', 'compound', 'tyre_age', 'lap_duration', 'circuit_reference_pace', 'relative_lap_time', 'predicted_relative_pace', 'predicted_lap_time', 'residual', 'absolute_error', 'squared_error', 'model', 'architecture', 'tyre_age_group', 'lower_residual', 'upper_residual', 'residual_std', 'residual_mean', 'prediction_lower', 'prediction_upper', 'inside_interval', 'interval_width']
+ year  session_key        session_date_start circuit_short_name  driver_number team_name  lap_number compound  tyre_age  lap_duration  circuit_reference_pace  relative_lap_time  predicted_relative_pace  predicted_lap_time  residual  absolute_error  squared_error         model architecture tyre_age_group  lower_residual  upper_residual  residual_std  residual_mean  prediction_lower  prediction_upper  inside_interval  interval_width
+ 2026        11377 2026-09-26 11:00:00+00:00               Baku              1   McLaren           2   MEDIUM       1.0       110.202               107.48925           0.025237                 0.019576          109.593487  0.608513        0.608513       0.370288 Random Forest     pre_race            0–5       -3.762456        5.909494     12.806467       1.948966        105.831031        115.502981             True         9.67195
+ 2026        11377 2026-09-26 11:00:00+00:00               Baku              1   McLaren           3   MEDIUM       2.0       110.919               107.48925           0.031908                 0.019576          109.593487  1.325513        1.325513       1.756986 Random Forest     pre_race            0–5       -3.762456        5.909494     12.806467       1.948966        105.831031        115.502981             True         9.67195
+ 2026        11377 2026-09-26 11:00:00+00:00               Baku              1   McLaren           4   MEDIUM       3.0       109.477               107.48925           0.018493                 0.019576          109.593487 -0.116487        0.116487       0.013569 Random Forest     pre_race            0–5       -3.762456        5.909494     12.806467       1.948966        105.831031        115.502981             True         9.67195
+
+--- reports/multi_season_test_results.csv ---
+Columns: ['architecture', 'model', 'observations', 'mae', 'rmse', 'r_squared', 'relative_r_squared', 'bias', 'median_absolute_error']
+architecture         model  observations      mae     rmse  r_squared  relative_r_squared      bias  median_absolute_error
+    pre_race Random Forest          5595 2.564456 5.197495   0.792249           -0.822589 -0.062666               1.771487
+   live_race Random Forest          4866 1.187240 6.866891   0.626959           -7.654114 -0.773443               0.317074
+
+--- reports/multi_season_tire_support.csv ---
+Columns: ['year', 'circuit_short_name', 'compound', 'observations', 'minimum', 'median', 'maximum']
+ year circuit_short_name compound  observations  minimum  median  maximum
+ 2024             Austin     HARD           523      1.0    15.0     38.0
+ 2024             Austin   MEDIUM           393      1.0    12.0     30.0
+ 2024             Austin     SOFT             2      4.0     4.5      5.0
+
+--- reports/multi_season_tuning_comparison.csv ---
+Columns: ['architecture', 'initial_rmse', 'tuned_rmse', 'improvement_pct']
+architecture  initial_rmse  tuned_rmse  improvement_pct
+   live_race     10.468930   10.468930         0.000000
+    pre_race     12.712162   12.622364         0.706391
+
+--- reports/multi_season_tuning_results.csv ---
+Columns: ['architecture', 'model', 'observations', 'mae', 'rmse', 'r_squared', 'relative_r_squared', 'bias', 'median_absolute_error', 'training_seconds', 'trial', 'parameters']
+architecture                       model  observations      mae      rmse  r_squared  relative_r_squared     bias  median_absolute_error  training_seconds  trial                                    parameters
+    pre_race Histogram Gradient Boosting         12538 3.906732 12.788852   0.314754           -0.050825 2.823295               2.801531          1.076507      0 {"max_leaf_nodes": 15, "learning_rate": 0.03}
+    pre_race Histogram Gradient Boosting         12538 3.888907 12.793569   0.314249           -0.050686 2.717370               2.775100          0.862365      1 {"max_leaf_nodes": 15, "learning_rate": 0.07}
+    pre_race Histogram Gradient Boosting         12538 3.696471 12.691108   0.325189           -0.038777 2.905578               2.708068          1.786232      2 {"max_leaf_nodes": 31, "learning_rate": 0.03}
+
+--- reports/multi_season_validation_results.csv ---
+Columns: ['architecture', 'model', 'observations', 'mae', 'rmse', 'r_squared', 'relative_r_squared', 'bias', 'median_absolute_error', 'training_seconds']
+architecture                       model  observations      mae      rmse  r_squared  relative_r_squared     bias  median_absolute_error  training_seconds
+   live_race               Random Forest         10896 1.024628 10.468930   0.468376            0.057992 0.377985               0.415844          3.038079
+   live_race Histogram Gradient Boosting         10896 0.906188 10.499635   0.465253            0.052552 0.318928               0.416327          1.361060
+   live_race           Linear Regression         10896 1.339842 10.722279   0.442334            0.012087 0.749508               0.845816          0.073367
+
+--- reports/objective_comparison.csv ---
+Columns: ['objective', 'pit_stops', 'pit_laps', 'strategy', 'driving_time', 'pit_loss', 'total_race_time', 'gap_to_fastest', 'rank', 'soft_laps', 'hard_laps', 'soft_age_sum', 'hard_age_sum', 'expected_time', 'time_std', 'p05', 'p95', 'expected_regret', 'p95_regret', 'probability_best', 'probability_beat_historical', 'expected_time_saved', 'p05_time_saved', 'p95_time_saved', 'robust_score', 'robust_rank']
+                  objective  pit_stops pit_laps                                   strategy  driving_time  pit_loss  total_race_time  gap_to_fastest  rank  soft_laps  hard_laps  soft_age_sum  hard_age_sum  expected_time  time_std         p05         p95  expected_regret  p95_regret  probability_best  probability_beat_historical  expected_time_saved  p05_time_saved  p95_time_saved  robust_score  robust_rank
+      Minimum Expected Time          2 (19, 38) [('HARD', 19), ('SOFT', 19), ('SOFT', 19)]   5443.039986      46.0      5489.039986        0.000000     1         38         19         342.0         171.0    5488.693984 11.772548 5469.825121 5508.204465         2.979266   13.559307             0.510                        0.803             0.450445       -0.516235        1.395558   5494.580258            4
+Minimum Risk-Adjusted Score          2 (19, 38) [('HARD', 19), ('HARD', 19), ('SOFT', 19)]   5443.403678      46.0      5489.403678        0.363692     4         19         38         171.0         342.0    5488.737978 11.560675 5469.513990 5508.476994         3.023259   12.095381             0.276                        0.514             0.406451      -10.790854       11.854194   5494.518316            1
+    Minimum Expected Regret          2 (19, 38) [('HARD', 19), ('SOFT', 19), ('SOFT', 19)]   5443.039986      46.0      5489.039986        0.000000     1         38         19         342.0         171.0    5488.693984 11.772548 5469.825121 5508.204465         2.979266   13.559307             0.510                        0.803             0.450445       -0.516235        1.395558   5494.580258            4
+
+--- reports/optimal_pit_windows.csv ---
+Columns: ['pit_stop', 'earliest_lap', 'optimal_lap', 'latest_lap']
+ pit_stop  earliest_lap  optimal_lap  latest_lap
+        1            19           19          20
+        2            38           38          39
+
+--- reports/optimization_results.csv ---
+Columns: ['pit_stops', 'pit_laps', 'strategy', 'driving_time', 'pit_loss', 'total_race_time', 'gap_to_fastest', 'rank']
+ pit_stops pit_laps                                   strategy  driving_time  pit_loss  total_race_time  gap_to_fastest  rank
+         2 (19, 38) [('HARD', 19), ('SOFT', 19), ('SOFT', 19)]   5443.039986      46.0      5489.039986    0.000000e+00     1
+         2 (19, 38) [('SOFT', 19), ('SOFT', 19), ('HARD', 19)]   5443.039986      46.0      5489.039986    9.094947e-13     2
+         2 (19, 38) [('SOFT', 19), ('HARD', 19), ('SOFT', 19)]   5443.039986      46.0      5489.039986    9.094947e-13     3
+
+--- reports/optimization_sensitivity.csv ---
+Columns: ['pit_loss', 'optimal_stops', 'pit_laps', 'strategy', 'total_race_time']
+ pit_loss  optimal_stops     pit_laps                                                 strategy  total_race_time
+        5              3 (14, 28, 42) [('HARD', 14), ('HARD', 14), ('HARD', 14), ('SOFT', 15)]      5445.390101
+        6              3 (14, 28, 42) [('HARD', 14), ('HARD', 14), ('HARD', 14), ('SOFT', 15)]      5448.390101
+        7              3 (14, 28, 42) [('HARD', 14), ('HARD', 14), ('HARD', 14), ('SOFT', 15)]      5451.390101
+
+--- reports/pace_filter_summary.csv ---
+Columns: ['year', 'total_laps', 'preliminary_pace_laps', 'disrupted_laps', 'normal_pace_laps']
+ year  total_laps  preliminary_pace_laps  disrupted_laps  normal_pace_laps
+ 2024       26629                  24534            1661             23208
+ 2025       25337                  23427            2028             21789
+ 2026       24615                  22408            2816             20323
+
+--- reports/pit_stop_sensitivity.csv ---
+Columns: ['strategy', 'pit_loss', 'total_race_time']
+     strategy  pit_loss  total_race_time
+ A - One Stop        15      5494.024460
+B - Two Stops        15      5474.842899
+C - Early Pit        15      5476.010678
+
+--- reports/prediction_interval_evaluation.csv ---
+Columns: ['architecture', 'coverage', 'average_width', 'observations']
+architecture  coverage  average_width  observations
+   live_race  0.899096       2.557287          4866
+    pre_race  0.906881       9.671950          5595
+
+--- reports/prediction_interval_parameters.csv ---
+Columns: ['architecture', 'lower_residual', 'upper_residual', 'residual_std', 'residual_mean']
+architecture  lower_residual  upper_residual  residual_std  residual_mean
+   live_race       -1.183466        1.373822     10.497196       0.053413
+    pre_race       -3.762456        5.909494     12.806467       1.948966
+
+--- reports/race_inventory.csv ---
+Columns: ['year', 'session_key', 'meeting_key', 'country_name', 'circuit_short_name', 'date_start', 'date_end']
+ year  session_key  meeting_key country_name circuit_short_name                date_start                  date_end
+ 2024         9472         1229      Bahrain             Sakhir 2024-03-02 15:00:00+00:00 2024-03-02 17:00:00+00:00
+ 2024         9480         1230 Saudi Arabia             Jeddah 2024-03-09 17:00:00+00:00 2024-03-09 19:00:00+00:00
+ 2024         9488         1231    Australia          Melbourne 2024-03-24 04:00:00+00:00 2024-03-24 06:00:00+00:00
+
+--- reports/race_prediction_errors.csv ---
+Columns: ['architecture', 'session_key', 'circuit_short_name', 'observations', 'mae', 'mse', 'bias', 'rmse']
+architecture  session_key circuit_short_name  observations      mae      mse      bias     rmse
+   live_race        11377               Baku           697 0.445443 0.438613 -0.220316 0.662279
+   live_race        11388          Singapore           914 0.563387 1.103963 -0.097794 1.050696
+   live_race        11396             Austin           842 0.420507 0.405037 -0.095818 0.636425
+
+--- reports/race_readiness.csv ---
+Columns: ['session_key', 'expected_core_datasets', 'successful_core_datasets', 'ready_for_etl', 'year', 'meeting_key', 'country_name', 'circuit_short_name', 'date_start', 'date_end']
+ session_key  expected_core_datasets  successful_core_datasets  ready_for_etl  year  meeting_key country_name circuit_short_name                date_start                  date_end
+        9472                       6                         6           True  2024         1229      Bahrain             Sakhir 2024-03-02 15:00:00+00:00 2024-03-02 17:00:00+00:00
+        9480                       6                         6           True  2024         1230 Saudi Arabia             Jeddah 2024-03-09 17:00:00+00:00 2024-03-09 19:00:00+00:00
+        9488                       6                         6           True  2024         1231    Australia          Melbourne 2024-03-24 04:00:00+00:00 2024-03-24 06:00:00+00:00
+
+--- reports/race_state_predictions.csv ---
+Columns: ['driver_number', 'team_name', 'track_temperature', 'air_temperature', 'humidity', 'rainfall', 'tyre_age', 'tyre_age_squared', 'soft_age_interaction', 'soft_age_squared_interaction', 'race_progress', 'compound', 'lap_number', 'predicted_lap_time']
+ driver_number       team_name  track_temperature  air_temperature  humidity  rainfall  tyre_age  tyre_age_squared  soft_age_interaction  soft_age_squared_interaction  race_progress compound  lap_number  predicted_lap_time
+             1 Red Bull Racing               23.1             18.1      50.0         0         0                 0                     0                             0       0.017544     SOFT           1           96.390140
+             1 Red Bull Racing               23.1             18.1      50.0         0         0                 0                     0                             0       0.035088     SOFT           2           96.318330
+             1 Red Bull Racing               23.1             18.1      50.0         0         1                 1                     1                             1       0.035088     SOFT           2           96.498663
+
+--- reports/race_strategy_comparison.csv ---
+Columns: ['strategy', 'pit_stops', 'driving_time', 'pit_loss', 'total_race_time', 'unsupported_laps', 'gap_to_fastest']
+       strategy  pit_stops  driving_time  pit_loss  total_race_time  unsupported_laps  gap_to_fastest
+  B - Two Stops          2   5444.842899      46.0      5490.842899                 4        0.000000
+D - Hard Finish          2   5445.569112      46.0      5491.569112                 3        0.726213
+  C - Early Pit          2   5446.010678      46.0      5492.010678                 6        1.167779
+
+--- reports/regulation_era_comparison.csv ---
+Columns: ['circuit_short_name', '2022_2025_regulations', '2026_regulations', 'pace_difference_seconds', 'pace_difference_pct']
+circuit_short_name  2022_2025_regulations  2026_regulations  pace_difference_seconds  pace_difference_pct
+            Austin               100.2125          101.7740                   1.5615             1.558189
+              Baku               107.7180          108.9065                   1.1885             1.103344
+         Catalunya                80.9580           83.8755                   2.9175             3.603720
+
+--- reports/regulation_training_experiments.csv ---
+Columns: ['architecture', 'model', 'observations', 'mae', 'rmse', 'r_squared', 'relative_r_squared', 'bias', 'median_absolute_error', 'training_races', 'half_life']
+  architecture                    model  observations      mae      rmse  r_squared  relative_r_squared     bias  median_absolute_error  training_races  half_life
+regulation_era       Pre-2026 Data Only          4017 4.682854 12.465235   0.377226           -0.129867 4.667537               3.032279            23.0        NaN
+regulation_era           2026 Data Only          4017 3.012320 11.972185   0.425518           -0.046702 1.965338               1.132295             9.0        NaN
+regulation_era Combined Historical Data          4017 3.622260 12.265332   0.397040           -0.096966 3.258652               1.694901            32.0        NaN
+
+--- reports/risk_aversion_sensitivity.csv ---
+Columns: ['risk_aversion', 'strategy', 'pit_laps', 'expected_time', 'time_std', 'robust_score']
+ risk_aversion                                   strategy pit_laps  expected_time  time_std  robust_score
+          0.00 [('HARD', 19), ('SOFT', 19), ('SOFT', 19)] (19, 38)    5488.693984 11.772548   5488.693984
+          0.25 [('HARD', 19), ('HARD', 19), ('SOFT', 19)] (19, 38)    5488.737978 11.560675   5491.628147
+          0.50 [('HARD', 19), ('HARD', 19), ('SOFT', 19)] (19, 38)    5488.737978 11.560675   5494.518316
+
+--- reports/robust_strategy_results.csv ---
+Columns: ['pit_stops', 'pit_laps', 'strategy', 'driving_time', 'pit_loss', 'total_race_time', 'gap_to_fastest', 'rank', 'soft_laps', 'hard_laps', 'soft_age_sum', 'hard_age_sum', 'expected_time', 'time_std', 'p05', 'p95', 'expected_regret', 'p95_regret', 'probability_best', 'probability_beat_historical', 'expected_time_saved', 'p05_time_saved', 'p95_time_saved', 'robust_score', 'robust_rank']
+ pit_stops pit_laps                                   strategy  driving_time  pit_loss  total_race_time  gap_to_fastest  rank  soft_laps  hard_laps  soft_age_sum  hard_age_sum  expected_time  time_std        p05         p95  expected_regret  p95_regret  probability_best  probability_beat_historical  expected_time_saved  p05_time_saved  p95_time_saved  robust_score  robust_rank
+         2 (19, 38) [('HARD', 19), ('HARD', 19), ('SOFT', 19)]   5443.403678      46.0      5489.403678        0.363692     4         19         38         171.0         342.0    5488.737978 11.560675 5469.51399 5508.476994         3.023259   12.095381             0.276                        0.514             0.406451      -10.790854       11.854194   5494.518316            1
+         2 (19, 38) [('HARD', 19), ('SOFT', 19), ('HARD', 19)]   5443.403678      46.0      5489.403678        0.363692     5         19         38         171.0         342.0    5488.737978 11.560675 5469.51399 5508.476994         3.023259   12.095381             0.276                        0.514             0.406451      -10.790854       11.854194   5494.518316            2
+         2 (19, 38) [('SOFT', 19), ('HARD', 19), ('HARD', 19)]   5443.403678      46.0      5489.403678        0.363692     6         19         38         171.0         342.0    5488.737978 11.560675 5469.51399 5508.476994         3.023259   12.095381             0.276                        0.514             0.406451      -10.790854       11.854194   5494.518316            3
+
+--- reports/season_etl_summary.csv ---
+Columns: ['year', 'races', 'circuits', 'total_laps', 'valid_laps', 'preliminary_pace_laps', 'tire_coverage', 'weather_coverage']
+ year  races  circuits  total_laps  valid_laps  preliminary_pace_laps  tire_coverage  weather_coverage
+ 2024     24        24       26629       26543                  24534       0.998385          0.999474
+ 2025     23        23       25337       25290                  23427       0.998579          0.999250
+ 2026     21        21       24615       24522                  22408       0.996709          0.999797
+
+--- reports/season_lap_summary.csv ---
+Columns: ['year', 'races', 'total_laps', 'average_laps_per_race']
+ year  races  total_laps  average_laps_per_race
+ 2024     24       26629            1109.541667
+ 2025     24       26265            1094.375000
+ 2026     21       24615            1172.142857
+
+--- reports/season_summary.csv ---
+Columns: ['year', 'races', 'circuits', 'first_race', 'last_race']
+ year  races  circuits                first_race                 last_race
+ 2024     24        24 2024-03-02 15:00:00+00:00 2024-12-08 13:00:00+00:00
+ 2025     24        24 2025-03-16 04:00:00+00:00 2025-12-07 13:00:00+00:00
+ 2026     23        23 2026-03-08 04:00:00+00:00 2026-11-22 04:00:00+00:00
+
+--- reports/simulated_race_laps.csv ---
+Columns: ['driver_number', 'team_name', 'track_temperature', 'air_temperature', 'humidity', 'rainfall', 'tyre_age', 'tyre_age_squared', 'soft_age_interaction', 'soft_age_squared_interaction', 'race_progress', 'compound', 'lap_number', 'stint_number', 'pit_stop', 'predicted_pace', 'pit_loss', 'total_lap_time', 'cumulative_time', 'outside_age_support', 'strategy']
+ driver_number       team_name  track_temperature  air_temperature  humidity  rainfall  tyre_age  tyre_age_squared  soft_age_interaction  soft_age_squared_interaction  race_progress compound  lap_number  stint_number  pit_stop  predicted_pace  pit_loss  total_lap_time  cumulative_time  outside_age_support     strategy
+             1 Red Bull Racing               23.1             18.1      50.0         0         0                 0                     0                             0       0.017544     SOFT           1             1     False       96.390140       0.0       96.390140        96.390140                 True A - One Stop
+             1 Red Bull Racing               23.1             18.1      50.0         0         1                 1                     1                             1       0.035088     SOFT           2             1     False       96.498663       0.0       96.498663       192.888802                False A - One Stop
+             1 Red Bull Racing               23.1             18.1      50.0         0         2                 4                     2                             4       0.052632     SOFT           3             1     False       96.597050       0.0       96.597050       289.485853                False A - One Stop
+
+--- reports/strategy/historical_age_metrics.csv ---
+Columns: ['model', 'compound', 'age_band', 'n', 'mae', 'bias', 'sd']
+           model compound age_band   n      mae      bias       sd
+A_clean_absolute     HARD   (2, 5]  52 2.601403 -2.601403 1.007928
+A_clean_absolute     HARD  (5, 10]  87 2.739928 -2.739928 0.835647
+A_clean_absolute     HARD (10, 20] 147 3.238704 -3.238704 0.979232
+
+--- reports/strategy/historical_race_metrics.csv ---
+Columns: ['model', 'session_key', 'n', 'mae', 'rmse', 'bias']
+           model  session_key   n      mae     rmse      bias
+A_clean_absolute        11377 697 1.302056 1.618696  0.916231
+A_clean_absolute        11388 914 0.909491 1.200116  0.202348
+A_clean_absolute        11396 842 2.796464 2.961631 -2.796464
+
+--- reports/strategy/historical_segments.csv ---
+Columns: ['model', 'session_key', 'driver_number', 'segment', 'compound', 'n', 'actual', 'predicted', 'cumulative_error']
+           model  session_key  driver_number  segment compound  n   actual   predicted  cumulative_error
+A_clean_absolute        11377              1        1   MEDIUM 26 2821.465 2838.979106         17.514106
+A_clean_absolute        11377              3        1   MEDIUM 27 2913.218 2946.628649         33.410649
+A_clean_absolute        11377              3        2     SOFT 10 1052.560 1072.105267         19.545267
+
+--- reports/strategy/live_ranked_strategies.csv ---
+Columns: ['pits', 'compounds', 'stops', 'remaining_seconds']
+    pits                  compounds  stops  remaining_seconds
+[18, 39] ["HARD", "HARD", "MEDIUM"]      2        3838.455843
+[17, 38] ["HARD", "HARD", "MEDIUM"]      2        3838.468947
+[18, 38] ["HARD", "HARD", "MEDIUM"]      2        3838.478256
+
+--- reports/strategy/pace_surface.csv ---
+Columns: ['start', 'race_lap', 'compound', 'tyre_age', 'pace', 'supported']
+ start  race_lap compound  tyre_age      pace  supported
+     1         1     SOFT         1 92.725954      False
+     1         2     SOFT         2 92.727718      False
+     1         3     SOFT         3 92.721116      False
+
+--- reports/strategy/ranked_strategies.csv ---
+Columns: ['pits', 'compounds', 'stops', 'pace_seconds', 'total_seconds']
+    pits                  compounds  stops  pace_seconds  total_seconds
+[18, 39] ["HARD", "HARD", "MEDIUM"]      2   5185.682554    5229.682554
+[17, 38] ["HARD", "HARD", "MEDIUM"]      2   5185.695658    5229.695658
+[18, 38] ["HARD", "HARD", "MEDIUM"]      2   5185.704967    5229.704967
+
+--- reports/strategy/strategy_sensitivity.csv ---
+Columns: ['pits', 'compounds', 'stops', 'pace_seconds', 'total_seconds', 'best_share', 'mean_regret', 'p95_regret', 'p95_total']
+    pits                  compounds  stops  pace_seconds  total_seconds  best_share  mean_regret  p95_regret   p95_total
+[18, 39] ["HARD", "HARD", "MEDIUM"]      2   5185.682554    5229.682554      0.1102     2.656327   10.242102 5248.600609
+[17, 38] ["HARD", "HARD", "MEDIUM"]      2   5185.695658    5229.695658      0.0136     2.677943    9.687055 5248.338000
+[17, 39] ["HARD", "HARD", "MEDIUM"]      2   5185.713034    5229.713034      0.0000     2.686808   10.272582 5248.631089
+
+--- reports/strategy_model_comparison.csv ---
+Columns: ['model', 'mae', 'rmse', 'r_squared']
+                   model      mae     rmse  r_squared
+     V1 - Lap Prediction 0.420521 0.599249   0.596671
+V2 - Strategy Prediction 0.406289 0.587401   0.612462
+
+--- reports/strategy_tire_curves.csv ---
+Columns: ['compound', 'tyre_age', 'predicted_lap_time']
+compound  tyre_age  predicted_lap_time
+    SOFT         1           94.487975
+    SOFT         2           94.658173
+    SOFT         3           94.818235
+
+--- reports/team_history.csv ---
+Columns: ['session_key', 'session_date_start', 'year', 'team_name', 'team_race_pace', 'team_race_consistency', 'team_pace_last_3', 'team_pace_last_5', 'team_consistency_last_5', 'team_prior_races', 'team_pace_momentum']
+ session_key        session_date_start  year    team_name  team_race_pace  team_race_consistency  team_pace_last_3  team_pace_last_5  team_consistency_last_5  team_prior_races  team_pace_momentum
+        9472 2024-03-02 15:00:00+00:00  2024       Alpine        0.009227               0.011872               NaN               NaN                      NaN                 0                 NaN
+        9472 2024-03-02 15:00:00+00:00  2024 Aston Martin        0.000955               0.012045               NaN               NaN                      NaN                 0                 NaN
+        9472 2024-03-02 15:00:00+00:00  2024      Ferrari       -0.004495               0.011365               NaN               NaN                      NaN                 0                 NaN
+
+--- reports/temporal_split_summary.csv ---
+Columns: ['split', 'races', 'first_race', 'last_race']
+     split  races                first_race                 last_race
+  Training     23 2025-03-23 07:00:00+00:00 2025-12-07 13:00:00+00:00
+Validation     13 2026-03-08 04:00:00+00:00 2026-09-06 13:00:00+00:00
+      Test      6 2026-09-26 11:00:00+00:00 2026-11-22 04:00:00+00:00
+
+--- reports/tire_age_prediction_errors.csv ---
+Columns: ['architecture', 'tyre_age_group', 'observations', 'mae', 'bias']
+architecture tyre_age_group  observations      mae      bias
+   live_race            0–5           561 4.380374 -4.022487
+   live_race           6–10           998 0.976030 -0.500577
+   live_race          11–15          1111 1.119008 -0.745259
+
+--- SCENARIO DATA ---
+Columns: ['session_key', 'session_date_start', 'year', 'lap_number', 'dataset_split', 'lap_duration', 'relative_lap_time', 'circuit_reference_pace', 'prior_circuit_races', 'tyre_age', 'tyre_age_squared', 'laps_in_stint', 'soft_age', 'medium_age', 'soft_age_squared', 'medium_age_squared', 'race_lap', 'race_lap_squared', 'is_new_regulation_era', 'era_tyre_age', 'era_race_lap', 'track_temperature', 'air_temperature', 'humidity', 'rainfall', 'temperature_difference', 'temperature_tyre_interaction', 'driver_pace_last_3', 'driver_pace_last_5', 'driver_consistency_last_5', 'driver_prior_races', 'driver_pace_momentum', 'team_pace_last_3', 'team_pace_last_5', 'team_consistency_last_5', 'team_prior_races', 'team_pace_momentum', 'driver_vs_team_pace', 'circuit_short_name', 'compound', 'driver_number', 'team_name', 'delta', 'extreme', 'slow', 'disruption', 'clean', 'lag_1', 'lag_2', 'lag_3', 'lag_4', 'lag_5', 'lag_6', 'lag_7', 'lag_8', 'lag_9', 'lag_10', 'robust_median_3', 'robust_count_3', 'robust_median_5', 'robust_count_5', 'robust_median_10', 'robust_count_10', 'robust_previous', 'robust_std_5']
+ session_key        session_date_start  year  lap_number dataset_split  lap_duration  relative_lap_time  circuit_reference_pace  prior_circuit_races  tyre_age  tyre_age_squared  laps_in_stint  soft_age  medium_age  soft_age_squared  medium_age_squared  race_lap  race_lap_squared  is_new_regulation_era  era_tyre_age  era_race_lap  track_temperature  air_temperature  humidity  rainfall  temperature_difference  temperature_tyre_interaction  driver_pace_last_3  driver_pace_last_5  driver_consistency_last_5  driver_prior_races  driver_pace_momentum  team_pace_last_3  team_pace_last_5  team_consistency_last_5  team_prior_races  team_pace_momentum  driver_vs_team_pace circuit_short_name compound  driver_number       team_name  delta  extreme  slow  disruption  clean  lag_1  lag_2  lag_3  lag_4  lag_5  lag_6  lag_7  lag_8  lag_9  lag_10  robust_median_3  robust_count_3  robust_median_5  robust_count_5  robust_median_10  robust_count_10  robust_previous  robust_std_5
+        9839 2025-12-07 13:00:00+00:00  2025           2         train        89.117          -0.006001                  89.655                    1       1.0               1.0            2.0       0.0         1.0               0.0                 1.0         2                 4                      0           0.0             0               31.4             26.8      60.0       0.0                     4.6                          31.4           -0.010681           -0.007613                   0.011838                45.0             -0.003068         -0.002458         -0.001632                 0.012171              46.0           -0.000827            -0.005981 Yas Marina Circuit   MEDIUM              1 Red Bull Racing -0.538    False False       False   True    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN     NaN              NaN               0              NaN               0               NaN                0              NaN           NaN
+        9839 2025-12-07 13:00:00+00:00  2025           3         train        89.555          -0.001115                  89.655                    1       2.0               4.0            3.0       0.0         2.0               0.0                 4.0         3                 9                      0           0.0             0               31.5             26.8      60.0       0.0                     4.7                          63.0           -0.010681           -0.007613                   0.011838                45.0             -0.003068         -0.002458         -0.001632                 0.012171              46.0           -0.000827            -0.005981 Yas Marina Circuit   MEDIUM              1 Red Bull Racing -0.100    False False       False   True -0.538    NaN    NaN    NaN    NaN    NaN    NaN    NaN    NaN     NaN           -0.538               1           -0.538               1            -0.538                1           -0.538           NaN
+        9839 2025-12-07 13:00:00+00:00  2025           4         train        89.563          -0.001026                  89.655                    1       3.0               9.0            4.0       0.0         3.0               0.0                 9.0         4                16                      0           0.0             0               31.5             26.8      60.0       0.0                     4.7                          94.5           -0.010681           -0.007613                   0.011838                45.0             -0.003068         -0.002458         -0.001632                 0.012171              46.0           -0.000827            -0.005981 Yas Marina Circuit   MEDIUM              1 Red Bull Racing -0.092    False False       False   True -0.100 -0.538    NaN    NaN    NaN    NaN    NaN    NaN    NaN     NaN           -0.319               2           -0.319               2            -0.319                2           -0.100      0.309713
+
+AUDIT COMPLETE

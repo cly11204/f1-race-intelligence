@@ -1,0 +1,42 @@
+feature,feature_group,pre_race_model,live_race_model,availability,data_type
+circuit_reference_pace,circuit,True,True,Historical,numeric
+prior_circuit_races,circuit,True,True,Historical,numeric
+tyre_age,tire,True,True,Scenario or current race state,numeric
+tyre_age_squared,tire,True,True,Scenario or current race state,numeric
+laps_in_stint,tire,True,True,Scenario or current race state,numeric
+soft_age,tire,True,True,Scenario or current race state,numeric
+medium_age,tire,True,True,Scenario or current race state,numeric
+soft_age_squared,tire,True,True,Scenario or current race state,numeric
+medium_age_squared,tire,True,True,Scenario or current race state,numeric
+race_lap,race,True,True,Scenario or current race state,numeric
+race_lap_squared,race,True,True,Scenario or current race state,numeric
+is_new_regulation_era,race,True,True,Scenario or current race state,numeric
+era_tyre_age,race,True,True,Scenario or current race state,numeric
+era_race_lap,race,True,True,Scenario or current race state,numeric
+track_temperature,weather,True,True,Forecast or observed weather,numeric
+air_temperature,weather,True,True,Forecast or observed weather,numeric
+humidity,weather,True,True,Forecast or observed weather,numeric
+rainfall,weather,True,True,Forecast or observed weather,numeric
+temperature_difference,weather,True,True,Forecast or observed weather,numeric
+temperature_tyre_interaction,weather,True,True,Forecast or observed weather,numeric
+driver_pace_last_3,historical,True,True,Prior completed races,numeric
+driver_pace_last_5,historical,True,True,Prior completed races,numeric
+driver_consistency_last_5,historical,True,True,Prior completed races,numeric
+driver_prior_races,historical,True,True,Prior completed races,numeric
+driver_pace_momentum,historical,True,True,Prior completed races,numeric
+team_pace_last_3,historical,True,True,Prior completed races,numeric
+team_pace_last_5,historical,True,True,Prior completed races,numeric
+team_consistency_last_5,historical,True,True,Prior completed races,numeric
+team_prior_races,historical,True,True,Prior completed races,numeric
+team_pace_momentum,historical,True,True,Prior completed races,numeric
+driver_vs_team_pace,historical,True,True,Prior completed races,numeric
+circuit_short_name,categorical,True,True,Known or scenario input,categorical
+compound,categorical,True,True,Known or scenario input,categorical
+driver_number,categorical,True,True,Known or scenario input,categorical
+team_name,categorical,True,True,Known or scenario input,categorical
+previous_lap_time_relative,live,False,True,During race only,numeric
+rolling_pace_3_relative,live,False,True,During race only,numeric
+rolling_pace_5_relative,live,False,True,During race only,numeric
+rolling_pace_10_relative,live,False,True,During race only,numeric
+rolling_std_5_relative,live,False,True,During race only,numeric
+live_pace_momentum_relative,live,False,True,During race only,numeric

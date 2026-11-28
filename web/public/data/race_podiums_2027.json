@@ -1,0 +1,149 @@
+[
+  {
+    "round":1,
+    "circuit_short_name":"Melbourne",
+    "winner":"Max VERSTAPPEN",
+    "second":"Kimi ANTONELLI",
+    "third":"George RUSSELL"
+  },
+  {
+    "round":2,
+    "circuit_short_name":"Shanghai",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":3,
+    "circuit_short_name":"Suzuka",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":4,
+    "circuit_short_name":"Miami",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Charles LECLERC"
+  },
+  {
+    "round":5,
+    "circuit_short_name":"Montreal",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":6,
+    "circuit_short_name":"Monte Carlo",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":7,
+    "circuit_short_name":"Catalunya",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":8,
+    "circuit_short_name":"Spielberg",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Isack HADJAR"
+  },
+  {
+    "round":9,
+    "circuit_short_name":"Silverstone",
+    "winner":"Kimi ANTONELLI",
+    "second":"George RUSSELL",
+    "third":"Charles LECLERC"
+  },
+  {
+    "round":10,
+    "circuit_short_name":"Spa-Francorchamps",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Charles LECLERC"
+  },
+  {
+    "round":11,
+    "circuit_short_name":"Hungaroring",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":12,
+    "circuit_short_name":"Zandvoort",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":13,
+    "circuit_short_name":"Monza",
+    "winner":"Max VERSTAPPEN",
+    "second":"Isack HADJAR",
+    "third":"George RUSSELL"
+  },
+  {
+    "round":14,
+    "circuit_short_name":"Madring",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":15,
+    "circuit_short_name":"Baku",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Charles LECLERC"
+  },
+  {
+    "round":16,
+    "circuit_short_name":"Kuala Lumpur",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Lewis HAMILTON"
+  },
+  {
+    "round":17,
+    "circuit_short_name":"Singapore",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":18,
+    "circuit_short_name":"Austin",
+    "winner":"Max VERSTAPPEN",
+    "second":"George RUSSELL",
+    "third":"Kimi ANTONELLI"
+  },
+  {
+    "round":19,
+    "circuit_short_name":"Mexico City",
+    "winner":"Max VERSTAPPEN",
+    "second":"Isack HADJAR",
+    "third":"George RUSSELL"
+  },
+  {
+    "round":20,
+    "circuit_short_name":"Interlagos",
+    "winner":"Max VERSTAPPEN",
+    "second":"Lewis HAMILTON",
+    "third":"George RUSSELL"
+  },
+  {
+    "round":21,
+    "circuit_short_name":"Las Vegas",
+    "winner":"Max VERSTAPPEN",
+    "second":"Isack HADJAR",
+    "third":"George RUSSELL"
+  }
+]

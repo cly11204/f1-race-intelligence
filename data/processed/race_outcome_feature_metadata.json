@@ -1,0 +1,46 @@
+{
+    "project": "APEX",
+    "notebook": "09",
+    "historical_seasons": [
+        2024,
+        2025,
+        2026
+    ],
+    "forecast_year": 2027,
+    "prediction_type": "preseason",
+    "granularity": "driver_per_grand_prix",
+    "target": "finishing_position",
+    "features": [
+        "driver_avg_finish",
+        "driver_win_rate",
+        "driver_podium_rate",
+        "driver_avg_points",
+        "driver_last5_finish",
+        "driver_last10_finish",
+        "constructor_avg_finish",
+        "constructor_avg_points",
+        "constructor_podium_rate",
+        "driver_circuit_avg_finish",
+        "constructor_circuit_avg_finish",
+        "driver_circuit_appearances",
+        "driver_dnf_rate",
+        "constructor_dnf_rate",
+        "driver_median_relative_pace"
+    ],
+    "feature_count": 15,
+    "historical_races": 69,
+    "historical_observations": 1420,
+    "training_year": 2025,
+    "test_year": 2026,
+    "training_observations": 424,
+    "test_observations": 378,
+    "missing_value_strategy": "model_pipeline_imputation",
+    "limitations": [
+        "2026 season coverage is provisional",
+        "2026 regulation changes",
+        "Unclassified finishes excluded from target",
+        "Limited independent historical seasons",
+        "Historical driver lineups are retrospective",
+        "Future lineups must be supplied separately"
+    ]
+}

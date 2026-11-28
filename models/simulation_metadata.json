@@ -1,0 +1,108 @@
+{
+    "model": "Ridge Regression V2",
+    "race": "2024 Bahrain Grand Prix",
+    "driver_number": "1",
+    "total_laps": 57,
+    "pit_loss_assumption": 23.0,
+    "pit_loss_std": 1.0,
+    "monte_carlo_runs": 1000,
+    "features": [
+        "tyre_age",
+        "tyre_age_squared",
+        "soft_age_interaction",
+        "soft_age_squared_interaction",
+        "race_progress",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall",
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "numeric_features": [
+        "tyre_age",
+        "tyre_age_squared",
+        "soft_age_interaction",
+        "soft_age_squared_interaction",
+        "race_progress",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall"
+    ],
+    "categorical_features": [
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "strategies": {
+        "A - One Stop": [
+            [
+                "SOFT",
+                20
+            ],
+            [
+                "HARD",
+                37
+            ]
+        ],
+        "B - Two Stops": [
+            [
+                "SOFT",
+                15
+            ],
+            [
+                "HARD",
+                22
+            ],
+            [
+                "SOFT",
+                20
+            ]
+        ],
+        "C - Early Pit": [
+            [
+                "SOFT",
+                12
+            ],
+            [
+                "HARD",
+                23
+            ],
+            [
+                "SOFT",
+                22
+            ]
+        ],
+        "D - Hard Finish": [
+            [
+                "SOFT",
+                15
+            ],
+            [
+                "HARD",
+                21
+            ],
+            [
+                "HARD",
+                21
+            ]
+        ]
+    },
+    "random_seed": 42,
+    "weather_assumption": "Constant dry conditions",
+    "starting_tire_age": 0,
+    "observed_age_support": {
+        "HARD": {
+            "min": 1,
+            "max": 24,
+            "count": 569
+        },
+        "SOFT": {
+            "min": 1,
+            "max": 18,
+            "count": 226
+        }
+    }
+}

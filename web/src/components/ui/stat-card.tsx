@@ -1,0 +1,1 @@
+export default function StatCard({label,value,description}:{label:string;value:string|number;description?:string}){return <div className="apex-card p-5 md:p-6"><p className="eyebrow">{label}</p><p className="mt-4 text-4xl font-bold tracking-tight">{value}</p>{description&&<p className="mt-2 text-xs text-muted">{description}</p>}</div>;}

@@ -1,0 +1,71 @@
+{
+    "driver_number": "1",
+    "race": "2024 Bahrain Grand Prix",
+    "strategies_evaluated": 49497,
+    "monte_carlo_simulations": 1000,
+    "risk_aversion": 0.5,
+    "optimal_strategy": {
+        "pit_stops": 2,
+        "pit_laps": [
+            19,
+            38
+        ],
+        "stints": [
+            {
+                "compound": "HARD",
+                "laps": 19
+            },
+            {
+                "compound": "SOFT",
+                "laps": 19
+            },
+            {
+                "compound": "SOFT",
+                "laps": 19
+            }
+        ],
+        "estimated_race_time": 5489.039986340504
+    },
+    "robust_strategy": {
+        "pit_stops": 2,
+        "pit_laps": [
+            19,
+            38
+        ],
+        "stints": [
+            {
+                "compound": "HARD",
+                "laps": 19
+            },
+            {
+                "compound": "HARD",
+                "laps": 19
+            },
+            {
+                "compound": "SOFT",
+                "laps": 19
+            }
+        ],
+        "expected_race_time": 5488.737978100128,
+        "race_time_std": 11.560675310763845,
+        "expected_regret": 3.0232594953954512,
+        "probability_beat_historical": 0.514
+    },
+    "historical_comparison": {
+        "estimated_total_improvement": 5.01715839645567,
+        "fresh_tire_advantage": 4.544876962747367,
+        "optimization_advantage": 0.47228143370830367
+    },
+    "assumptions": {
+        "baseline_pit_loss": 23.0,
+        "soft_pace_error_std": 0.2,
+        "hard_pace_error_std": 0.2,
+        "soft_degradation_error_std": 0.02,
+        "hard_degradation_error_std": 0.02,
+        "pit_cost_std": 1.0,
+        "random_seed": 42,
+        "fresh_tires_assumed": true,
+        "uncertainty_calibrated": false,
+        "shortlisted_strategies": 60
+    }
+}

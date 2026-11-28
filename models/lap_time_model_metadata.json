@@ -1,0 +1,51 @@
+{
+    "model_name": "Ridge Regression",
+    "training_race": "2024 Bahrain Grand Prix",
+    "target": "lap_duration",
+    "features": [
+        "tyre_age",
+        "tyre_age_squared",
+        "race_progress",
+        "previous_lap_time",
+        "rolling_avg_3",
+        "rolling_avg_5",
+        "rolling_std_5",
+        "previous_lap_delta",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall",
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "numeric_features": [
+        "tyre_age",
+        "tyre_age_squared",
+        "race_progress",
+        "previous_lap_time",
+        "rolling_avg_3",
+        "rolling_avg_5",
+        "rolling_std_5",
+        "previous_lap_delta",
+        "track_temperature",
+        "air_temperature",
+        "humidity",
+        "rainfall"
+    ],
+    "categorical_features": [
+        "compound",
+        "driver_number",
+        "team_name"
+    ],
+    "training_observations": 795,
+    "test_observations": 229,
+    "test_metrics": {
+        "model": "Ridge Regression",
+        "mae": 0.38614991060799236,
+        "rmse": 0.5636064190562873,
+        "r_squared": 0.6432232531865149
+    },
+    "sklearn_version": "1.9.1",
+    "prediction_scope": "Preliminary normal-pace laps"
+}

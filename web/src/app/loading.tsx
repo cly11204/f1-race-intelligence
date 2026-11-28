@@ -1,0 +1,1 @@
+export default function Loading(){return <section className="apex-container py-20" role="status"><p className="eyebrow">Loading forecast…</p><div aria-hidden="true" className="mt-8 grid gap-4 md:grid-cols-3 motion-safe:animate-pulse">{[1,2,3].map(n=><div key={n} className="apex-card h-40"/>)}</div></section>}
